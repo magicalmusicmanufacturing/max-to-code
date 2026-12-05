@@ -9,6 +9,21 @@ Checked 2026-12-05 against the Max 9.2.1 reference pages and help patches that s
 | 3 | Does a fragment wrapped as a full patcher open cleanly? | The tutor's Download as .maxpat wraps `boxes` and `lines` in the same patcher header that Max 9.2.1's own help files use (`fileversion`, `appversion` 9.0.0, `classnamespace: "box"`, `rect`, grid settings). Solution and starter patches use the same header. | **Needs testing in Max**: open a downloaded file. |
 | 4 | Default `noteout` synth on macOS and Windows (Assignment 2) | Not checked; Assignment 2 is M2. | Deferred to M2. **Needs testing in Max** on both systems. |
 
+## Finding from the first test in Max (2026-12-05)
+
+Max 9.2.1 on the owner's iMac, unlicensed with the trial **not started** (window title shows "unlocked | saving disabled", toolbar shows "Start trial or authorize"):
+
+- Edit → Select All selects the objects.
+- Edit → Copy (and Cmd-C) writes **nothing** to the macOS clipboard: the system pasteboard's change count did not move.
+- Edit → Copy Compressed is greyed out.
+
+So in this mode there is no way to get patch text out of Max, and the tutor's paste-and-save workaround (PLAN.md §3) cannot work. Still to find out:
+
+1. Does Copy reach the system clipboard once the 30-day trial is running (or Max is authorized)? If yes, what format does it use?
+2. Does an **expired** trial behave like "trial not started" (copy blocked), or like the trial (copy allowed)? This decides whether the §3 save workaround is possible at all.
+
+Cycling '74's and Ableton's help pages on this mode refused automated access (HTTP 403), so this has to be tested by hand.
+
 Other facts checked in the same refpages and help patches (used in the patches and tutor):
 
 - `selector~`: a value of 0 or less in the left inlet closes every input and outputs silence. `selector~ 4 1` has 5 inlets: control, then inputs 1–4.
