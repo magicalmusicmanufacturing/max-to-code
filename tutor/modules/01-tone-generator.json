@@ -1,0 +1,314 @@
+{
+  "id": "01-tone-generator",
+  "number": 1,
+  "title": "Tone generator",
+  "status": "ready",
+  "summary": "Play one steady tone. Choose the note, the wave shape and the volume.",
+  "links": {
+    "handout": "../assignments/01-tone-generator/handout.html",
+    "referenceApp": "../assignments/01-tone-generator/reference-app/index.html",
+    "starter": "../assignments/01-tone-generator/starter.maxpat",
+    "specSheet": "../assignments/01-tone-generator/spec-sheet-template.md",
+    "diagram": "../assignments/01-tone-generator/signal-flow.svg"
+  },
+  "overview": [
+    "In this module you build a tone generator in Max: a small instrument that plays one steady tone. A keyboard picks the note. A menu picks the wave shape. A volume control sets how loud it is, with smooth changes and no clicks.",
+    "Then you describe your instrument in a spec sheet and ask an AI tool to build the same instrument as a web page. Last, you compare the two versions."
+  ],
+  "goals": [
+    "Connect objects with patch cords and tell inlets from outlets.",
+    "Turn a MIDI note number into a frequency in Hz with mtof.",
+    "Hear and see the difference between sine, sawtooth, square and triangle waves.",
+    "Set volume in decibels (dB) and ramp it so there are no clicks.",
+    "Describe a tool as a list of parameters with units, ranges and defaults.",
+    "Use that description to vibe-code a web version, then test it."
+  ],
+  "safety": "Turn your speakers or headphones down before you turn audio on. The patch starts at −20 dB. Raise the volume slowly.",
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Open the starter patch",
+      "goal": "Find your way around the starter patch.",
+      "actions": [
+        "Open Max.",
+        "Choose File → Open.",
+        "Select starter.maxpat and click Open.",
+        "Read the comments (plain text without a box).",
+        "Press Cmd-E (Mac) or Ctrl-E (Windows) to unlock the patch."
+      ],
+      "check": "You can see five numbered sections and two \"TO DO\" comments.",
+      "hint": "Unlocked means edit mode. You can only add and connect objects while the patch is unlocked.",
+      "nudge": "If no inlets or outlets show on the objects, the patch is still locked. Press Cmd-E or Ctrl-E once.",
+      "solution": {
+        "text": "Nothing to connect yet. The patch has the sections Pitch, Oscillators, Waveform, Volume and Output. The two TO DO comments mark where selector~ and line~ go.",
+        "connections": []
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Connect the keyboard to mtof",
+      "goal": "Clicking a key shows its note number and its frequency in Hz.",
+      "actions": [
+        "Connect the left outlet of kslider to the number box below it.",
+        "Connect the number box to mtof @base 440.",
+        "Connect mtof to the flonum box below it.",
+        "Connect the loadbang near the keyboard to the 60 message box.",
+        "Connect the 60 message box to the number box.",
+        "Lock the patch and click a key."
+      ],
+      "check": "Middle C shows 60 and 261.63.",
+      "hint": "Information flows from an outlet (bottom edge) to an inlet (top edge). Start at the keyboard and work down.",
+      "nudge": "kslider's LEFT outlet sends the note number. The chain is kslider → number → mtof → flonum.",
+      "solution": {
+        "text": "Four patch cords make the pitch chain, and two more set the starting note.",
+        "connections": [
+          "kslider left outlet → number inlet",
+          "number left outlet → mtof @base 440 inlet",
+          "mtof outlet → flonum (Hz) inlet",
+          "loadbang → message 60",
+          "message 60 → number inlet"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "title": "Connect the reference pitch",
+      "goal": "Changing A4 changes the Hz of every note.",
+      "actions": [
+        "Connect the left-column loadbang to the 440 message box.",
+        "Connect the 440 message box to the flonum below it.",
+        "Connect that flonum to t b f.",
+        "Connect the right outlet of t b f to prepend base.",
+        "Connect prepend base to mtof @base 440.",
+        "Connect the left outlet of t b f to the MIDI note number box.",
+        "Lock the patch and set A4 to 442."
+      ],
+      "check": "With note 69, the Hz box shows exactly the A4 value.",
+      "hint": "mtof listens for a message that starts with the word base. prepend base adds that word for you.",
+      "nudge": "t b f fires right to left: the right outlet (the new A4 value) must reach mtof first. The left outlet (a bang) then makes the note box send its note again.",
+      "solution": {
+        "text": "Six patch cords. The order matters: t b f sends the A4 value first and the bang second.",
+        "connections": [
+          "loadbang → message 440",
+          "message 440 → flonum (A4)",
+          "flonum (A4) → t b f",
+          "t b f right outlet → prepend base",
+          "prepend base → mtof @base 440",
+          "t b f left outlet → number (MIDI note)"
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "title": "Connect the oscillators",
+      "goal": "All four oscillators get the same frequency.",
+      "actions": [
+        "Connect the Hz flonum to the left inlet of cycle~.",
+        "Connect the Hz flonum to the left inlet of saw~.",
+        "Connect the Hz flonum to the left inlet of rect~.",
+        "Connect the Hz flonum to the left inlet of tri~."
+      ],
+      "check": "Four patch cords leave the Hz box, each into a LEFT inlet.",
+      "hint": "One outlet can connect to many inlets. Each patch cord gets its own copy of the number.",
+      "nudge": "The left inlet of each oscillator is the frequency. The other inlets change the wave's shape or phase, so leave them empty.",
+      "solution": {
+        "text": "Four patch cords from the Hz flonum, one to the left inlet of each oscillator.",
+        "connections": [
+          "flonum (Hz) → cycle~ left inlet",
+          "flonum (Hz) → saw~ left inlet",
+          "flonum (Hz) → rect~ left inlet",
+          "flonum (Hz) → tri~ left inlet"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "title": "Choose the waveform with selector~",
+      "goal": "The menu picks which wave you hear. Item 0 is silence.",
+      "actions": [
+        "Delete the \"TO DO (step 5)\" comment.",
+        "Point the mouse where it was and press N.",
+        "Type selector~ 4 1 and click an empty spot.",
+        "Connect cycle~, saw~, rect~ and tri~ to the 2nd, 3rd, 4th and 5th inlets.",
+        "Connect the umenu's left outlet to the LEFT inlet of selector~.",
+        "Connect the loadbang above the menu to the 1 message box, and the 1 message box to the umenu."
+      ],
+      "check": "selector~ has five inlets, all connected. The menu shows sine.",
+      "hint": "selector~ 4 1 means: 4 sound inputs, and input 1 is open when the patch starts.",
+      "nudge": "The left inlet of selector~ is the chooser, not a sound input. The four sound inputs are the other four inlets, in order: sine, saw, square, triangle.",
+      "solution": {
+        "text": "Seven patch cords. The left inlet chooses; the other four carry sound.",
+        "connections": [
+          "cycle~ → selector~ inlet 2 (input 1)",
+          "saw~ → selector~ inlet 3 (input 2)",
+          "rect~ → selector~ inlet 4 (input 3)",
+          "tri~ → selector~ inlet 5 (input 4)",
+          "umenu left outlet → selector~ left inlet",
+          "loadbang → message 1",
+          "message 1 → umenu"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "title": "Build the volume control with line~",
+      "goal": "Volume changes glide over the ramp time.",
+      "actions": [
+        "Delete the \"TO DO (step 6)\" comment.",
+        "Point the mouse where it was, press N, type line~ and click an empty spot.",
+        "Connect loadbang → -20 → dB flonum → dbtoa.",
+        "Connect dbtoa to the LEFT inlet of pack f 20.",
+        "Connect loadbang → 20 → ramp-time number box → RIGHT inlet of pack f 20.",
+        "Connect pack f 20 to the left inlet of line~."
+      ],
+      "check": "Hovering over line~'s left outlet says it sends a signal.",
+      "hint": "line~ needs two things: where to go (the volume) and how long to take (the ramp time). pack f 20 joins them into one message.",
+      "nudge": "The volume must go into pack's LEFT (hot) inlet so a new volume sends the pair. The ramp time goes into the RIGHT (cold) inlet and waits.",
+      "solution": {
+        "text": "Eight patch cords: two loadbang chains, then dB → amplitude → pair → ramp.",
+        "connections": [
+          "loadbang → message -20 → flonum (dB)",
+          "flonum (dB) → dbtoa",
+          "dbtoa → pack f 20 left inlet",
+          "loadbang → message 20 → number (ramp ms)",
+          "number (ramp ms) → pack f 20 right inlet",
+          "pack f 20 → line~ left inlet"
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "title": "Connect the output",
+      "goal": "The chosen wave, times the volume, reaches the speakers and the scopes.",
+      "actions": [
+        "Connect selector~ to the LEFT inlet of *~ 0.",
+        "Connect line~'s left outlet to the RIGHT inlet of *~ 0.",
+        "Connect *~ 0. to the left inlet of ezdac~.",
+        "Connect *~ 0. to the right inlet of ezdac~.",
+        "Connect *~ 0. to scope~.",
+        "Connect *~ 0. to spectroscope~."
+      ],
+      "check": "Six patch cords. Signal cords look striped.",
+      "hint": "*~ multiplies two things: the sound (left) by the volume (right).",
+      "nudge": "If line~ goes into the left inlet, the volume does nothing. The volume always goes into the RIGHT inlet of *~.",
+      "solution": {
+        "text": "Six patch cords. *~ is the meeting point of the sound and the volume.",
+        "connections": [
+          "selector~ → *~ left inlet",
+          "line~ left outlet → *~ right inlet",
+          "*~ → ezdac~ left inlet",
+          "*~ → ezdac~ right inlet",
+          "*~ → scope~ left inlet",
+          "*~ → spectroscope~ left inlet"
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "title": "Test it and keep a copy",
+      "goal": "Everything works, and a copy of the patch is saved in this browser.",
+      "actions": [
+        "Turn your speakers or headphones down.",
+        "Lock the patch and click each message box under a loadbang.",
+        "Click the speaker button (ezdac~), then a key.",
+        "Try every waveform, then change the dB box to −30.",
+        "Unlock, press Cmd-A / Ctrl-A, then Cmd-C / Ctrl-C.",
+        "Paste into My patch below, click Check my patch, then Save in this browser."
+      ],
+      "check": "The patch check shows no red items.",
+      "hint": "If something fails, test one section at a time: does the Hz box change? Does scope~ move? Does the dB box change the sound?",
+      "nudge": "Use Something's wrong in this tutor: pick the symptom you see or hear.",
+      "solution": {
+        "text": "Compare your patch with solution.maxpat. Open it in Max next to yours and look for patch cords that differ.",
+        "connections": []
+      }
+    }
+  ],
+  "objects": ["kslider", "number", "mtof", "flonum", "cycle~", "saw~", "rect~", "tri~", "umenu", "selector~", "dbtoa", "pack", "line~", "*~", "ezdac~", "scope~", "spectroscope~", "loadbang", "message", "t", "prepend"],
+  "spec": {
+    "toolName": "Tone generator",
+    "purposePlaceholder": "A web page that plays one steady tone. The player picks …",
+    "flowPlaceholder": "The note number becomes a frequency in Hz. …",
+    "parameters": [
+      { "name": "Note", "maxObject": "kslider, number", "unit": "MIDI note number (whole number)", "range": "0 to 127", "default": "60", "web": "On-screen keyboard and a number field", "prefilled": true },
+      { "name": "Frequency", "maxObject": "mtof → flonum", "unitHint": "e.g. Hz (decimal)", "rangeHint": "e.g. worked out from the note", "defaultHint": "e.g. 261.63", "webHint": "e.g. a readout" },
+      { "name": "Waveform", "maxObject": "umenu → selector~", "unitHint": "e.g. a choice", "rangeHint": "e.g. off, sine, …", "defaultHint": "", "webHint": "e.g. a menu" },
+      { "name": "Volume (gain)", "maxObject": "flonum → dbtoa", "unitHint": "e.g. dB", "rangeHint": "", "defaultHint": "", "webHint": "e.g. a slider" },
+      { "name": "Volume ramp time", "maxObject": "pack f 20 → line~", "unitHint": "e.g. ms", "rangeHint": "", "defaultHint": "", "webHint": "" },
+      { "name": "Reference pitch (A4)", "maxObject": "mtof @base", "unitHint": "e.g. Hz", "rangeHint": "", "defaultHint": "", "webHint": "" }
+    ],
+    "rules": [
+      "The frequency is worked out from the note number and the reference pitch: A4 × 2^((note − 69) / 12).",
+      "Waveform choice 0 (\"off\") is silence.",
+      "Volume changes glide over the ramp time, so there are no clicks.",
+      "The frequency is shown in Hz with two decimal places."
+    ],
+    "safety": [
+      "Volume starts at −20 dB.",
+      "Volume changes are always ramped, never jumps.",
+      "Sound only starts after a Start Audio button is clicked.",
+      "The page shows a short headphone warning."
+    ],
+    "display": "A picture of the wave shape, like scope~ in Max.",
+    "limits": [
+      "One HTML file with the CSS and JavaScript inside. It opens in a web browser.",
+      "Use the Web Audio API. No libraries and no build step.",
+      "Works on a phone as well as a computer."
+    ]
+  },
+  "patchCheck": {
+    "rules": [
+      { "id": "has-dac", "type": "present", "any": ["ezdac~", "dac~"], "severity": "error",
+        "fail": "There is no speaker object (ezdac~), so no sound can reach your speakers.", "fix": "Add ezdac~ (step 7).", "pass": "ezdac~ is there." },
+      { "id": "has-mtof", "type": "present", "any": ["mtof"], "severity": "error",
+        "fail": "mtof is missing, so note numbers are never turned into Hz.", "fix": "Add mtof @base 440 (step 2).", "pass": "mtof is there." },
+      { "id": "has-osc", "type": "present", "any": ["cycle~", "saw~", "rect~", "tri~"], "severity": "error",
+        "fail": "There are no oscillators, so nothing makes a sound.", "fix": "Add cycle~, saw~, rect~ and tri~ (step 4).", "pass": "Oscillators are there." },
+      { "id": "has-selector", "type": "present", "any": ["selector~"], "severity": "error",
+        "fail": "selector~ is missing.", "fix": "Make a new object: selector~ 4 1 (step 5).", "pass": "selector~ is there." },
+      { "id": "has-line", "type": "present", "any": ["line~"], "severity": "error",
+        "fail": "line~ is missing, so the volume cannot ramp.", "fix": "Make a new object: line~ (step 6).", "pass": "line~ is there." },
+      { "id": "has-mul", "type": "present", "any": ["*~"], "severity": "error",
+        "fail": "*~ is missing, so the volume cannot change the sound.", "fix": "Add *~ 0. (step 7).", "pass": "*~ is there." },
+      { "id": "kslider-mtof", "type": "connected", "from": ["kslider"], "to": ["mtof"], "maxHops": 3, "severity": "error", "when": ["kslider", "mtof"],
+        "fail": "The keyboard does not reach mtof.", "fix": "Connect kslider → number → mtof (step 2).", "pass": "The keyboard reaches mtof." },
+      { "id": "mtof-osc", "type": "connected", "from": ["mtof"], "to": ["cycle~", "saw~", "rect~", "tri~"], "toEach": true, "toInlet": 0, "maxHops": 2, "severity": "error", "when": ["mtof"],
+        "fail": "The frequency does not reach the left inlet of: {missing}.", "fix": "Connect the Hz flonum to the left inlet of each oscillator (step 4).", "pass": "The frequency reaches every oscillator." },
+      { "id": "osc-selector", "type": "connected", "from": ["cycle~", "saw~", "rect~", "tri~"], "fromEach": true, "to": ["selector~"], "toInletMin": 1, "maxHops": 1, "severity": "error", "when": ["selector~"],
+        "fail": "These oscillators are not connected to a sound inlet of selector~: {missing}.", "fix": "Connect each oscillator to selector~ inlets 2 to 5 (step 5).", "pass": "Every oscillator goes into selector~." },
+      { "id": "selector-index", "type": "inletFed", "target": ["selector~"], "inlet": 0, "severity": "error", "when": ["selector~"],
+        "fail": "Nothing is connected to the left inlet of selector~, so the waveform menu cannot choose a wave.", "fix": "Connect the umenu's left outlet to the left inlet of selector~ (step 5).", "pass": "The waveform menu controls selector~." },
+      { "id": "selector-mul", "type": "connected", "from": ["selector~"], "to": ["*~"], "toInlet": 0, "maxHops": 1, "severity": "error", "when": ["selector~", "*~"],
+        "fail": "selector~ is not connected to the left inlet of *~.", "fix": "Connect selector~ to the left inlet of *~ (step 7).", "pass": "selector~ feeds *~." },
+      { "id": "line-wrong-inlet", "type": "notConnected", "from": ["line~"], "to": ["*~"], "toInlet": 0, "severity": "error", "when": ["line~", "*~"],
+        "fail": "line~ goes into the LEFT inlet of *~. The volume will do nothing.", "fix": "Delete that patch cord and connect line~ to the RIGHT inlet of *~.", "pass": "line~ does not go into the left inlet of *~." },
+      { "id": "line-mul", "type": "connected", "from": ["line~"], "to": ["*~"], "toInlet": 1, "maxHops": 1, "severity": "error", "when": ["line~", "*~"],
+        "fail": "line~ is not connected to the right inlet of *~.", "fix": "Connect line~'s left outlet to the right inlet of *~ (step 7).", "pass": "line~ sets the volume of *~." },
+      { "id": "dbtoa-line", "type": "connected", "from": ["dbtoa"], "to": ["line~"], "toInlet": 0, "maxHops": 2, "severity": "error", "when": ["dbtoa", "line~"],
+        "fail": "dbtoa does not reach line~.", "fix": "Connect dbtoa → left inlet of pack f 20 → line~ (step 6).", "pass": "dbtoa reaches line~." },
+      { "id": "mul-dac", "type": "connected", "from": ["*~"], "to": ["ezdac~", "dac~"], "maxHops": 1, "severity": "error", "when": ["*~"],
+        "fail": "*~ is not connected to ezdac~.", "fix": "Connect *~ to both inlets of ezdac~ (step 7).", "pass": "*~ reaches the speakers." },
+      { "id": "int-after-mtof", "type": "notConnected", "from": ["mtof"], "to": ["number"], "severity": "warning", "when": ["mtof"],
+        "fail": "mtof goes into a number box (whole numbers). It cuts off the decimals, so the pitch is slightly wrong.", "fix": "Use a flonum (decimal number box) after mtof.", "pass": "No whole-number box right after mtof." },
+      { "id": "no-ramp", "type": "notConnected", "from": ["dbtoa"], "to": ["*~"], "severity": "warning", "when": ["dbtoa"],
+        "fail": "dbtoa goes straight into *~. The volume jumps, which makes clicks.", "fix": "Send the volume through pack f 20 and line~ instead.", "pass": "Volume changes go through a ramp." },
+      { "id": "osc-bypass", "type": "notConnected", "from": ["cycle~", "saw~", "rect~", "tri~"], "to": ["*~", "ezdac~", "dac~"], "severity": "warning",
+        "fail": "An oscillator skips selector~ and goes straight to the output, so the menu cannot switch it off.", "fix": "Connect every oscillator to selector~ only.", "pass": "Every oscillator goes through selector~." },
+      { "id": "ramp-pack-right", "type": "inletFed", "target": ["pack"], "inlet": 1, "severity": "warning", "when": ["pack"],
+        "fail": "Nothing sets the ramp time (the right inlet of pack f 20 is empty). The ramp stays at 20 ms.", "fix": "Connect the ramp-time number box to the right inlet of pack f 20 (step 6).", "pass": "The ramp time is connected." },
+      { "id": "stereo", "type": "inletFed", "target": ["ezdac~"], "inlet": 1, "severity": "tip", "when": ["ezdac~"],
+        "fail": "Only the left speaker gets sound.", "fix": "Connect *~ to the right inlet of ezdac~ too.", "pass": "Both speakers get sound." },
+      { "id": "scope", "type": "connected", "from": ["*~"], "to": ["scope~"], "maxHops": 1, "severity": "tip", "when": ["*~", "scope~"],
+        "fail": "scope~ is not connected, so you cannot see the wave.", "fix": "Connect *~ to scope~.", "pass": "scope~ shows the wave." },
+      { "id": "spectro", "type": "connected", "from": ["*~"], "to": ["spectroscope~"], "maxHops": 1, "severity": "tip", "when": ["*~", "spectroscope~"],
+        "fail": "spectroscope~ is not connected.", "fix": "Connect *~ to spectroscope~.", "pass": "spectroscope~ shows the frequencies." },
+      { "id": "a4", "type": "connected", "from": ["prepend"], "to": ["mtof"], "maxHops": 1, "severity": "tip", "when": ["prepend", "mtof"],
+        "fail": "prepend base is not connected to mtof, so the A4 box does nothing.", "fix": "Connect prepend base to mtof (step 3).", "pass": "The A4 box controls mtof." },
+      { "id": "loadbang", "type": "present", "any": ["loadbang"], "severity": "tip",
+        "fail": "There is no loadbang, so starting values are not set when the patch opens.", "fix": "Keep the loadbang → message box pairs from the starter patch.", "pass": "loadbang sets starting values." }
+    ]
+  },
+  "ai": {
+    "context": "Assignment 1, Tone generator. The student builds a Max 9 patch from a starter patch: kslider → number → mtof @base 440 → flonum (Hz) → cycle~, saw~, rect~, tri~ → selector~ 4 1 (umenu chooses; 0 = silence) → *~ 0. (left inlet). Volume: flonum (dB, −70 to 0, default −20) → dbtoa → pack f 20 (right inlet: ramp ms, 5–200, default 20) → line~ → right inlet of *~. Output: *~ → ezdac~ (both inlets), scope~, spectroscope~. Reference pitch: flonum (A4, 415–466) → t b f; right outlet → prepend base → mtof; left outlet bangs the note number box. loadbang → message boxes set defaults. Only core Max objects (no gen~, MC, Jitter, packages)."
+  }
+}

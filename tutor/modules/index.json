@@ -1,0 +1,7 @@
+{
+  "modules": [
+    { "id": "01-tone-generator", "file": "01-tone-generator.json" },
+    { "id": "02-random-melody", "file": "02-random-melody.json" },
+    { "id": "03-canon-machine", "file": "03-canon-machine.json" }
+  ]
+}

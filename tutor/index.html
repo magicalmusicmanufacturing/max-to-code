@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max to Code Tutor</title>
+<meta name="description" content="Companion tutor for beginners who build tools in Max, then vibe-code them as web apps: steps, object cards, troubleshooting, tiered hints, spec-sheet prompts and a patch checker.">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved theme before the page draws, to avoid a flash.
+  try { var t = localStorage.getItem("m2c:theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#">Max to Code <span>Tutor</span></a>
+  <nav class="header-links" aria-label="Site">
+    <a href="../index.html">All materials</a>
+    <button type="button" id="themeBtn" aria-label="Switch between light and dark theme">Theme</button>
+  </nav>
+</header>
+<main id="app" tabindex="-1">
+  <p>Loading the tutor…</p>
+  <noscript><p>The tutor needs JavaScript. The handouts work without it: <a href="../index.html">all materials</a>.</p></noscript>
+</main>
+<script src="lib/patch-check.js"></script>
+<script src="lib/prompt-builder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

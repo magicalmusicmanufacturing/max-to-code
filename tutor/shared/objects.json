@@ -1,0 +1,313 @@
+{
+  "objects": [
+    {
+      "id": "kslider",
+      "name": "kslider",
+      "kind": "interface",
+      "what": "An on-screen piano keyboard. Click a key to send its MIDI note number.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A note number. Shows that key and sends the number out." },
+        { "where": "Right", "hot": false, "takes": "A velocity (how hard the key is hit). Stored for the next note." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The MIDI note number of the key (0 to 127)." },
+        { "where": "Right", "gives": "The velocity." }
+      ],
+      "units": "MIDI note numbers. Middle C = 60. A4 = 69.",
+      "example": "Click middle C → the left outlet sends 60."
+    },
+    {
+      "id": "number",
+      "name": "number",
+      "kind": "interface",
+      "what": "A number box for whole numbers (integers). Shows a number and sends it on.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A number. Shows it and sends it out. A bang sends the current number again." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The number, as a whole number." }
+      ],
+      "units": "Whole numbers only. 261.63 becomes 261.",
+      "example": "Use it for MIDI notes and milliseconds. Do not use it for Hz: use flonum."
+    },
+    {
+      "id": "flonum",
+      "name": "flonum",
+      "kind": "interface",
+      "what": "A number box for decimal numbers (floating-point numbers, or floats).",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A number. Shows it and sends it out. A bang sends the current number again." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The number, with its decimals." }
+      ],
+      "units": "Any decimal number. Set a range in the Inspector (Minimum and Maximum).",
+      "example": "Shows 261.63 Hz after mtof. Also used for dB and the A4 reference pitch."
+    },
+    {
+      "id": "mtof",
+      "name": "mtof",
+      "kind": "control",
+      "what": "MIDI to frequency. Turns a MIDI note number into a frequency in Hz.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A MIDI note number. Also takes messages like \"base 442\" to change the reference pitch." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The frequency in Hz, as a decimal number." }
+      ],
+      "units": "In: MIDI note number. Out: Hz. The base attribute sets the Hz of A4 (default 440).",
+      "example": "69 → 440. 60 → 261.63. With @base 442, 69 → 442."
+    },
+    {
+      "id": "cycle~",
+      "name": "cycle~",
+      "kind": "signal",
+      "what": "An oscillator that makes a sine wave: a smooth, pure tone.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The frequency in Hz (a number or a signal)." },
+        { "where": "Right", "hot": false, "takes": "The phase (where in the wave to restart, 0 to 1). Leave it empty for now." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The sine wave, as a signal from −1 to 1." }
+      ],
+      "units": "Hz.",
+      "example": "Send it 440 → it plays the A above middle C."
+    },
+    {
+      "id": "saw~",
+      "name": "saw~",
+      "kind": "signal",
+      "what": "An oscillator that makes a sawtooth wave: a bright, buzzy tone.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The frequency in Hz." },
+        { "where": "Right", "hot": false, "takes": "Sync (advanced). Leave it empty." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The sawtooth wave, as a signal from −1 to 1." }
+      ],
+      "units": "Hz.",
+      "example": "Sounds like a brass or string synth patch."
+    },
+    {
+      "id": "rect~",
+      "name": "rect~",
+      "kind": "signal",
+      "what": "An oscillator that makes a rectangle wave. With the default width it is a square wave: hollow, like an old video game.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The frequency in Hz." },
+        { "where": "Middle", "hot": false, "takes": "Pulse width, 0 to 1. 0.5 (the default) is a square wave." },
+        { "where": "Right", "hot": false, "takes": "Sync (advanced). Leave it empty." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The wave, as a signal from −1 to 1." }
+      ],
+      "units": "Hz.",
+      "example": "Sounds like a clarinet or a chiptune."
+    },
+    {
+      "id": "tri~",
+      "name": "tri~",
+      "kind": "signal",
+      "what": "An oscillator that makes a triangle wave: soft, between a sine and a square.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The frequency in Hz." },
+        { "where": "Middle", "hot": false, "takes": "Duty cycle, 0 to 1. 0.5 (the default) is an even triangle." },
+        { "where": "Right", "hot": false, "takes": "Sync (advanced). Leave it empty." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The wave, as a signal from −1 to 1." }
+      ],
+      "units": "Hz.",
+      "example": "Sounds like a flute or an ocarina."
+    },
+    {
+      "id": "umenu",
+      "name": "umenu",
+      "kind": "interface",
+      "what": "A pop-up menu. Choose an item and it sends the item's number.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "An item number. Shows that item and sends it out." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The item number. The first item is 0, not 1." },
+        { "where": "Middle", "gives": "The item's text." },
+        { "where": "Right", "gives": "Advanced. Leave it empty." }
+      ],
+      "units": "Item numbers, starting at 0.",
+      "example": "Items off, sine, sawtooth, square, triangle: choosing sine sends 1."
+    },
+    {
+      "id": "selector~",
+      "name": "selector~",
+      "kind": "signal",
+      "what": "A switch for sound. Lets one input through and blocks the others.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "Which input to open: 1, 2, 3 … 0 closes all of them (silence)." },
+        { "where": "Other inlets", "hot": false, "takes": "The sound inputs, numbered 1, 2, 3 … from left to right." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The sound from the open input." }
+      ],
+      "units": "Arguments: selector~ 4 1 = 4 inputs, input 1 open at start.",
+      "example": "selector~ 4 1 has five inlets: the chooser plus inputs 1 to 4."
+    },
+    {
+      "id": "dbtoa",
+      "name": "dbtoa",
+      "kind": "control",
+      "what": "Decibels to amplitude. Turns a volume in dB into a number from 0 to 1.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A volume in dB." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The amplitude (0 to 1 for dB values of 0 or less)." }
+      ],
+      "units": "In: dB. Out: amplitude.",
+      "example": "0 → 1. −6 → about 0.5. −20 → 0.1. −70 → about 0.0003."
+    },
+    {
+      "id": "pack",
+      "name": "pack",
+      "kind": "control",
+      "what": "Joins several values into one list.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The first value. Makes pack send the whole list." },
+        { "where": "Right", "hot": false, "takes": "The second value. Stored until the left inlet gets something." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The list." }
+      ],
+      "units": "Arguments set the type and starting value of each item. pack f 20 = a decimal, then 20.",
+      "example": "0.1 in the left inlet of pack f 20 → sends 0.1 20."
+    },
+    {
+      "id": "line~",
+      "name": "line~",
+      "kind": "signal",
+      "what": "Makes a smooth ramp (glide) from its current value to a new one.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A pair: target and time in ms, like 0.1 20. A single number jumps straight there." },
+        { "where": "Right", "hot": false, "takes": "A ramp time in ms for the next single number." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The ramp, as a signal." },
+        { "where": "Right", "gives": "A bang when the ramp ends." }
+      ],
+      "units": "Time in milliseconds (ms). 1000 ms = 1 second.",
+      "example": "0.1 20 → glides to 0.1 over 20 ms. No click."
+    },
+    {
+      "id": "*~",
+      "name": "*~",
+      "kind": "signal",
+      "what": "Multiplies (times). Here it multiplies the wave by the volume.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The sound to change." },
+        { "where": "Right", "hot": false, "takes": "What to multiply by: a number or a signal, such as the volume from line~." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The result, as a signal." }
+      ],
+      "units": "Type *~ 0. so the volume starts at zero (silent). The dot makes it a decimal.",
+      "example": "Wave × 0.1 = the same wave at −20 dB."
+    },
+    {
+      "id": "ezdac~",
+      "name": "ezdac~",
+      "kind": "signal",
+      "what": "The speaker button. Sends sound to your speakers or headphones. Click it to turn audio (DSP) on or off.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "Sound for the left speaker." },
+        { "where": "Right", "hot": true, "takes": "Sound for the right speaker." }
+      ],
+      "outlets": [],
+      "units": "Audio settings are in Options → Audio Status.",
+      "example": "Connect the same sound to both inlets to hear it in both ears."
+    },
+    {
+      "id": "scope~",
+      "name": "scope~",
+      "kind": "signal",
+      "what": "An oscilloscope. Draws the shape of a sound wave.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The sound to draw." },
+        { "where": "Right", "hot": false, "takes": "Advanced (a second signal for X-Y mode). Leave it empty." }
+      ],
+      "outlets": [],
+      "units": "Shows the wave from −1 (bottom) to 1 (top).",
+      "example": "A sine looks smooth. A square looks like steps."
+    },
+    {
+      "id": "spectroscope~",
+      "name": "spectroscope~",
+      "kind": "signal",
+      "what": "Shows which frequencies are in a sound, from low (left) to high (right).",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "The sound to analyse." },
+        { "where": "Right", "hot": false, "takes": "Advanced. Leave it empty." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "Advanced. Leave it empty." }
+      ],
+      "units": "Frequency (Hz) across, loudness up.",
+      "example": "A sine shows one peak. A sawtooth shows many peaks (harmonics)."
+    },
+    {
+      "id": "loadbang",
+      "name": "loadbang",
+      "kind": "control",
+      "what": "Sends a bang (a \"go\" signal) once, when the patch opens.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A bang sends it again, for testing." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "A bang when the patch opens." }
+      ],
+      "units": "None.",
+      "example": "loadbang → message 60 → number box: the note starts at 60."
+    },
+    {
+      "id": "message",
+      "name": "message box",
+      "kind": "interface",
+      "what": "A box that holds text or numbers and sends them when clicked or when it gets a bang. Make one with M.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A bang (or a click) sends the contents." },
+        { "where": "Right", "hot": false, "takes": "New contents, without sending them." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The contents." }
+      ],
+      "units": "None.",
+      "example": "A message box with -20 sends −20 to the dB box."
+    },
+    {
+      "id": "t",
+      "name": "t (trigger)",
+      "kind": "control",
+      "what": "Sends the same input out of several outlets, one at a time, from right to left. Use it to control the order.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "Anything." }
+      ],
+      "outlets": [
+        { "where": "One per argument", "gives": "Each argument sets the type: b = bang, f = float (decimal), i = integer, l = list. The rightmost outlet goes first." }
+      ],
+      "units": "None.",
+      "example": "t b f: first sends the number from the right outlet, then a bang from the left outlet."
+    },
+    {
+      "id": "prepend",
+      "name": "prepend",
+      "kind": "control",
+      "what": "Adds a word in front of whatever comes in.",
+      "inlets": [
+        { "where": "Left", "hot": true, "takes": "A message." }
+      ],
+      "outlets": [
+        { "where": "Left", "gives": "The message with the word in front." }
+      ],
+      "units": "None.",
+      "example": "prepend base: 442 in → base 442 out. mtof reads that as \"set A4 to 442 Hz\"."
+    }
+  ]
+}

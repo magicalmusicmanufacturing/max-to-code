@@ -1,0 +1,138 @@
+{
+  "items": [
+    {
+      "id": "no-sound",
+      "modules": ["01-tone-generator"],
+      "symptom": "I hear no sound at all",
+      "causes": [
+        {
+          "cause": "Audio (DSP) is off.",
+          "fix": ["Lock the patch (Cmd-E or Ctrl-E).", "Click the speaker button (ezdac~). It lights up when audio is on."]
+        },
+        {
+          "cause": "Max is sending sound to the wrong output.",
+          "fix": ["Open the Options menu.", "Choose Audio Status.", "In Output Device, choose your speakers or headphones.", "Close the window and try again."]
+        },
+        {
+          "cause": "The waveform menu is on \"off\" (item 0).",
+          "fix": ["Choose sine in the waveform menu."]
+        },
+        {
+          "cause": "The volume is very low or the volume chain is not connected.",
+          "fix": ["Check the dB box shows −20.", "Run the patch check in My patch to find missing patch cords."]
+        }
+      ]
+    },
+    {
+      "id": "menu-silent-first",
+      "modules": ["01-tone-generator"],
+      "symptom": "The first item in the waveform menu is silent",
+      "causes": [
+        {
+          "cause": "This is expected. Menu items start at 0, and selector~ treats 0 as \"all inputs closed\".",
+          "fix": ["Keep \"off\" as item 0: it is a handy mute.", "Choose items 1 to 4 to hear the four waves."]
+        }
+      ]
+    },
+    {
+      "id": "pitch-steps",
+      "modules": ["01-tone-generator"],
+      "symptom": "The Hz shows whole numbers, or the pitch sounds slightly wrong",
+      "causes": [
+        {
+          "cause": "A number box (whole numbers) is used after mtof. It cuts off the decimals, so 261.63 becomes 261.",
+          "fix": ["Unlock the patch.", "Select the number box under mtof and delete it.", "Press F to make a flonum (decimal number box).", "Connect mtof to the flonum, and the flonum to the four oscillators."]
+        }
+      ]
+    },
+    {
+      "id": "clicks",
+      "modules": ["01-tone-generator"],
+      "symptom": "I hear clicks when I change the volume",
+      "causes": [
+        {
+          "cause": "The volume jumps instead of gliding. There is no line~ ramp, or dbtoa goes straight into *~.",
+          "fix": ["Connect dbtoa to the left inlet of pack f 20.", "Connect pack f 20 to line~.", "Connect line~ to the right inlet of *~.", "Remove any patch cord from dbtoa straight to *~."]
+        },
+        {
+          "cause": "The ramp time is very short.",
+          "fix": ["Set the ramp time to 20 ms or more."]
+        }
+      ]
+    },
+    {
+      "id": "cant-edit",
+      "modules": ["01-tone-generator"],
+      "symptom": "I can't move, add or connect objects",
+      "causes": [
+        {
+          "cause": "The patch is locked. Locked patches are for playing, not editing.",
+          "fix": ["Press Cmd-E (Mac) or Ctrl-E (Windows).", "Check that inlets and outlets now show on the objects."]
+        }
+      ]
+    },
+    {
+      "id": "gain-nothing",
+      "modules": ["01-tone-generator"],
+      "symptom": "The volume control does nothing",
+      "causes": [
+        {
+          "cause": "line~ is connected to the left inlet of *~. The left inlet is for the sound, not the volume.",
+          "fix": ["Unlock the patch.", "Click the patch cord from line~ to *~ and press Delete.", "Connect line~ to the right inlet of *~."]
+        },
+        {
+          "cause": "The ramp time goes into the left inlet of pack f 20.",
+          "fix": ["Connect dbtoa to the left inlet of pack f 20.", "Connect the ramp-time box to the right inlet."]
+        }
+      ]
+    },
+    {
+      "id": "one-ear",
+      "modules": ["01-tone-generator"],
+      "symptom": "I only hear sound in one ear",
+      "causes": [
+        {
+          "cause": "*~ goes into only one inlet of ezdac~.",
+          "fix": ["Connect *~ to the left inlet of ezdac~.", "Connect *~ to the right inlet of ezdac~ too."]
+        }
+      ]
+    },
+    {
+      "id": "dashed-box",
+      "modules": ["01-tone-generator"],
+      "symptom": "An object box has a dashed outline and no inlets",
+      "causes": [
+        {
+          "cause": "Max does not know that object name. Usually a typing mistake, or a missing ~.",
+          "fix": ["Open the Window menu and choose Max Console to read the error.", "Double-click the box.", "Fix the spelling, for example selector~ (with the ~).", "Click an empty part of the patch."]
+        }
+      ]
+    },
+    {
+      "id": "no-start-values",
+      "modules": ["01-tone-generator"],
+      "symptom": "The boxes show 0 when the patch opens",
+      "causes": [
+        {
+          "cause": "The loadbang objects are not connected to their message boxes, or the message boxes are not connected to the number boxes.",
+          "fix": ["Connect each loadbang to the message box below it.", "Connect each message box to its number box or menu.", "Lock the patch and click each message box once to test."]
+        },
+        {
+          "cause": "loadbang only runs when the patch opens.",
+          "fix": ["Click each message box under a loadbang, or reopen the patch."]
+        }
+      ]
+    },
+    {
+      "id": "a4-no-change",
+      "modules": ["01-tone-generator"],
+      "symptom": "Changing A4 does not change the Hz",
+      "causes": [
+        {
+          "cause": "prepend base is not connected to mtof, or t b f is missing a patch cord.",
+          "fix": ["Connect the A4 flonum to t b f.", "Connect the right outlet of t b f to prepend base.", "Connect prepend base to mtof.", "Connect the left outlet of t b f to the MIDI note number box."]
+        }
+      ]
+    }
+  ]
+}

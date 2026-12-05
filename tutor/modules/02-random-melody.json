@@ -1,0 +1,15 @@
+{
+  "id": "02-random-melody",
+  "number": 2,
+  "title": "Random melody generator",
+  "status": "coming-soon",
+  "summary": "Make melodies that are random, but only use the notes of a scale you choose.",
+  "overview": [
+    "A metronome picks a new note on every beat. The notes are random, but they stay inside a scale, a range and a tempo you choose. Rests (silent beats) happen at random too."
+  ],
+  "goals": [
+    "Keep time with metro and set the tempo in beats per minute (BPM).",
+    "Pick random scale steps and look them up in a scale.",
+    "Play notes with the computer's built-in synth."
+  ]
+}

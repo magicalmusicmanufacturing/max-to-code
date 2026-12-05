@@ -1,0 +1,15 @@
+{
+  "id": "03-canon-machine",
+  "number": 3,
+  "title": "Canon machine",
+  "status": "coming-soon",
+  "summary": "Play a short melody against delayed, transposed copies of itself.",
+  "overview": [
+    "Store a melody of up to 16 notes. Voice 1 plays it. Voices 2 and 3 play the same melody later and higher or lower, each with its own instrument sound."
+  ],
+  "goals": [
+    "Store a melody and step through it in time.",
+    "Delay a copy of the melody by a number of beats.",
+    "Transpose each voice and give it its own instrument."
+  ]
+}
