@@ -17,10 +17,16 @@ Max 9.2.1 on the owner's iMac, unlicensed with the trial **not started** (window
 - Edit → Copy (and Cmd-C) writes **nothing** to the macOS clipboard: the system pasteboard's change count did not move.
 - Edit → Copy Compressed is greyed out.
 
-So in this mode there is no way to get patch text out of Max, and the tutor's paste-and-save workaround (PLAN.md §3) cannot work. Still to find out:
+So in this mode there is no way to get patch text out of Max, and the tutor's paste-and-save workaround (PLAN.md §3) cannot work.
 
-1. Does Copy reach the system clipboard once the 30-day trial is running (or Max is authorized)? If yes, what format does it use?
-2. Does an **expired** trial behave like "trial not started" (copy blocked), or like the trial (copy allowed)? This decides whether the §3 save workaround is possible at all.
+**After starting the 30-day trial** (same machine, same patch):
+
+- Edit → Copy puts **plain text** on the macOS clipboard (`public.utf8-plain-text`, about 26 KB for the solution patch): pretty-printed JSON with the keys `boxes`, `lines`, `appversion` (9.2.1) and `classnamespace`. The tutor parses it as a fragment, and the patch check runs on it (verified on a real copy).
+- Edit → Copy Compressed works and puts about 3.7 KB of text on the clipboard, wrapped for forum posting: `<pre><code>----------begin_max5_patcher----------…-----------end_max5_patcher-----------</code></pre>`. The tutor recognises it and asks for plain Copy instead (verified).
+
+Still to find out:
+
+- Does an **expired** trial behave like "trial not started" (copy blocked) or like the running trial (copy allowed)? This decides whether the §3 save workaround is possible after day 30. It needs a machine whose trial has expired. Until then, students should paste and save their patch in the tutor **during** the trial.
 
 Cycling '74's and Ableton's help pages on this mode refused automated access (HTTP 403), so this has to be tested by hand.
 
