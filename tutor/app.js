@@ -570,6 +570,7 @@
         h("p", null, h("strong", null, r.summary), " Found " + p.boxes.filter(function (b) { return b.maxclass !== "comment"; }).length + " objects (not counting comments) and " + p.lines.length + " patch cords."),
         r.problems.length ? h("ul", { class: "results" }, r.problems.map(function (x) {
           return h("li", { class: x.severity }, h("span", { class: "sev" }, SEV[x.severity]), rich(x.message),
+            x.effect ? h("span", { class: "fix" }, h("strong", null, "What happens: "), rich(x.effect)) : null,
             x.fix ? h("span", { class: "fix" }, h("strong", null, "Fix: "), rich(x.fix)) : null);
         })) : h("ul", { class: "results" }, h("li", { class: "pass" }, "Everything the checker looks for is in place. Now test it by ear: does it sound right?")),
         r.passed.length ? h("details", null, h("summary", null, "What passed (" + r.passed.length + ")"),

@@ -36,7 +36,7 @@
         "Read the comments (plain text without a box).",
         "Press Cmd-E (Mac) or Ctrl-E (Windows) to unlock the patch."
       ],
-      "check": "You can see five numbered sections and two \"TO DO\" comments.",
+      "check": "You can see five numbered sections, from \"1. PITCH\" to \"5. OUTPUT\", on shaded backgrounds, and two \"TO DO\" comments.",
       "hint": "Unlocked means edit mode. You can only add and connect objects while the patch is unlocked.",
       "nudge": "If no inlets or outlets show on the objects, the patch is still locked. Press Cmd-E or Ctrl-E once.",
       "solution": {
@@ -49,24 +49,24 @@
       "title": "Connect the keyboard to mtof",
       "goal": "Clicking a key shows its note number and its frequency in Hz.",
       "actions": [
-        "Connect the left outlet of kslider to the number box below it.",
-        "Connect the number box to mtof @base 440.",
-        "Connect mtof to the flonum box below it.",
+        "Connect the left outlet of kslider to the MIDI note box (the number box below the keyboard, labelled \"MIDI note box\").",
+        "Connect the left outlet of the MIDI note box to mtof @base 440.",
+        "Connect mtof to the Hz box (the flonum box below mtof, labelled \"Hz box\").",
         "Connect the loadbang near the keyboard to the 60 message box.",
-        "Connect the 60 message box to the number box.",
+        "Connect the 60 message box to the MIDI note box.",
         "Lock the patch and click a key."
       ],
-      "check": "Middle C shows 60 and 261.63.",
+      "check": "Click middle C: the MIDI note box shows 60 and the Hz box shows 261.63.",
       "hint": "Information flows from an outlet (bottom edge) to an inlet (top edge). Start at the keyboard and work down.",
-      "nudge": "kslider's LEFT outlet sends the note number. The chain is kslider → number → mtof → flonum.",
+      "nudge": "kslider's LEFT outlet sends the note number. The chain is kslider → MIDI note box → mtof → Hz box.",
       "solution": {
         "text": "Four patch cords make the pitch chain, and two more set the starting note.",
         "connections": [
-          "kslider left outlet → number inlet",
-          "number left outlet → mtof @base 440 inlet",
-          "mtof outlet → flonum (Hz) inlet",
+          "kslider left outlet → MIDI note box (number) inlet",
+          "MIDI note box left outlet → mtof @base 440 inlet",
+          "mtof outlet → Hz box (flonum) inlet",
           "loadbang → message 60",
-          "message 60 → number inlet"
+          "message 60 → MIDI note box inlet"
         ]
       }
     },
@@ -103,37 +103,38 @@
       "title": "Connect the oscillators",
       "goal": "All four oscillators get the same frequency.",
       "actions": [
-        "Connect the Hz flonum to the left inlet of cycle~.",
-        "Connect the Hz flonum to the left inlet of saw~.",
-        "Connect the Hz flonum to the left inlet of rect~.",
-        "Connect the Hz flonum to the left inlet of tri~."
+        "Connect the Hz box to the left inlet of cycle~.",
+        "Connect the Hz box to the left inlet of saw~.",
+        "Connect the Hz box to the left inlet of rect~.",
+        "Connect the Hz box to the left inlet of tri~."
       ],
       "check": "Four patch cords leave the Hz box, each into a LEFT inlet.",
       "hint": "One outlet can connect to many inlets. Each patch cord gets its own copy of the number.",
       "nudge": "The left inlet of each oscillator is the frequency. The other inlets change the wave's shape or phase, so leave them empty.",
       "solution": {
-        "text": "Four patch cords from the Hz flonum, one to the left inlet of each oscillator.",
+        "text": "Four patch cords from the Hz box, one to the left inlet of each oscillator.",
         "connections": [
-          "flonum (Hz) → cycle~ left inlet",
-          "flonum (Hz) → saw~ left inlet",
-          "flonum (Hz) → rect~ left inlet",
-          "flonum (Hz) → tri~ left inlet"
+          "Hz box → cycle~ left inlet",
+          "Hz box → saw~ left inlet",
+          "Hz box → rect~ left inlet",
+          "Hz box → tri~ left inlet"
         ]
       }
     },
     {
       "id": "s5",
       "title": "Choose the waveform with selector~",
-      "goal": "The menu picks which wave you hear. Item 0 is silence.",
+      "goal": "The Waveform menu picks which wave you hear. Item 0 (off) is silence.",
       "actions": [
         "Delete the \"TO DO (step 5)\" comment.",
         "Point the mouse where it was and press N.",
         "Type selector~ 4 1 and click an empty spot.",
         "Connect cycle~, saw~, rect~ and tri~ to the 2nd, 3rd, 4th and 5th inlets.",
-        "Connect the umenu's left outlet to the LEFT inlet of selector~.",
-        "Connect the loadbang above the menu to the 1 message box, and the 1 message box to the umenu."
+        "Connect the left outlet of the Waveform menu (the umenu) to the LEFT inlet of selector~.",
+        "Connect the loadbang above the Waveform menu to the 1 message box.",
+        "Connect the 1 message box to the Waveform menu."
       ],
-      "check": "selector~ has five inlets, all connected. The menu shows sine.",
+      "check": "selector~ has five inlets, all connected. The Waveform menu shows sine.",
       "hint": "selector~ 4 1 means: 4 sound inputs, and input 1 is open when the patch starts.",
       "nudge": "The left inlet of selector~ is the chooser, not a sound input. The four sound inputs are the other four inlets, in order: sine, saw, square, triangle.",
       "solution": {
@@ -143,9 +144,9 @@
           "saw~ → selector~ inlet 3 (input 2)",
           "rect~ → selector~ inlet 4 (input 3)",
           "tri~ → selector~ inlet 5 (input 4)",
-          "umenu left outlet → selector~ left inlet",
+          "Waveform menu (umenu) left outlet → selector~ left inlet",
           "loadbang → message 1",
-          "message 1 → umenu"
+          "message 1 → Waveform menu"
         ]
       }
     },
@@ -156,22 +157,22 @@
       "actions": [
         "Delete the \"TO DO (step 6)\" comment.",
         "Point the mouse where it was, press N, type line~ and click an empty spot.",
-        "Connect loadbang → -20 → dB flonum → dbtoa.",
+        "Connect loadbang → -20 message box → Volume (dB) box → dbtoa.",
         "Connect dbtoa to the LEFT inlet of pack f 20.",
-        "Connect loadbang → 20 → ramp-time number box → RIGHT inlet of pack f 20.",
+        "Connect loadbang → 20 message box → Ramp time box → RIGHT inlet of pack f 20.",
         "Connect pack f 20 to the left inlet of line~."
       ],
       "check": "Hovering over line~'s left outlet says it sends a signal.",
-      "hint": "line~ needs two things: where to go (the volume) and how long to take (the ramp time). pack f 20 joins them into one message.",
+      "hint": "line~ needs two things: where to go (the volume) and how long to take (the ramp time). pack f 20 joins them into one message, such as 0.1 20: \"go to 0.1, and take 20 milliseconds to get there\".",
       "nudge": "The volume must go into pack's LEFT (hot) inlet so a new volume sends the pair. The ramp time goes into the RIGHT (cold) inlet and waits.",
       "solution": {
         "text": "Eight patch cords: two loadbang chains, then dB → amplitude → pair → ramp.",
         "connections": [
-          "loadbang → message -20 → flonum (dB)",
-          "flonum (dB) → dbtoa",
+          "loadbang → message -20 → Volume (dB) box",
+          "Volume (dB) box → dbtoa",
           "dbtoa → pack f 20 left inlet",
-          "loadbang → message 20 → number (ramp ms)",
-          "number (ramp ms) → pack f 20 right inlet",
+          "loadbang → message 20 → Ramp time box",
+          "Ramp time box → pack f 20 right inlet",
           "pack f 20 → line~ left inlet"
         ]
       }
@@ -179,7 +180,7 @@
     {
       "id": "s7",
       "title": "Connect the output",
-      "goal": "The chosen wave, times the volume, reaches the speakers and the scopes.",
+      "goal": "The chosen wave, times the volume, reaches the speakers and the scopes. Everything for this step is in section 5, OUTPUT, at the bottom of the patch.",
       "actions": [
         "Connect selector~ to the LEFT inlet of *~ 0.",
         "Connect line~'s left outlet to the RIGHT inlet of *~ 0.",
@@ -188,7 +189,7 @@
         "Connect *~ 0. to scope~.",
         "Connect *~ 0. to spectroscope~."
       ],
-      "check": "Six patch cords. Signal cords look striped.",
+      "check": "Two patch cords go into *~ 0. (from selector~ and from line~). Four come out of it (two to ezdac~, one to scope~, one to spectroscope~). All six look striped.",
       "hint": "*~ multiplies two things: the sound (left) by the volume (right).",
       "nudge": "If line~ goes into the left inlet, the volume does nothing. The volume always goes into the RIGHT inlet of *~.",
       "solution": {
@@ -210,13 +211,16 @@
       "actions": [
         "Turn your speakers or headphones down.",
         "Lock the patch and click each message box under a loadbang.",
-        "Click the speaker button (ezdac~), then a key.",
-        "Try every waveform, then change the dB box to −30.",
+        "Click the speaker button (ezdac~, in section 5).",
+        "Click a key on the keyboard.",
+        "Choose each wave in the Waveform menu.",
+        "Change the Volume (dB) box to −30. The tone gets quieter without a click.",
+        "Choose \"off\" in the Waveform menu. The sound stops.",
         "Unlock, press Cmd-A / Ctrl-A, then Cmd-C / Ctrl-C.",
         "Paste into My patch below, click Check my patch, then Save in this browser."
       ],
       "check": "The patch check shows no red items.",
-      "hint": "If something fails, test one section at a time: does the Hz box change? Does scope~ move? Does the dB box change the sound?",
+      "hint": "If something fails, test one section at a time: does the Hz box change? Does scope~ move? Does the Volume (dB) box change the sound?",
       "nudge": "Use Something's wrong in this tutor: pick the symptom you see or hear.",
       "solution": {
         "text": "Compare your patch with solution.maxpat. Open it in Max next to yours and look for patch cords that differ.",
@@ -259,53 +263,77 @@
   "patchCheck": {
     "rules": [
       { "id": "has-dac", "type": "present", "any": ["ezdac~", "dac~"], "severity": "error",
-        "fail": "There is no speaker object (ezdac~), so no sound can reach your speakers.", "fix": "Add ezdac~ (step 7).", "pass": "ezdac~ is there." },
+        "fail": "There is no speaker object (ezdac~), so no sound can reach your speakers.",
+        "effect": "You hear nothing. No sound can reach your speakers or headphones.", "fix": "Add ezdac~ (step 7).", "pass": "ezdac~ is there." },
       { "id": "has-mtof", "type": "present", "any": ["mtof"], "severity": "error",
-        "fail": "mtof is missing, so note numbers are never turned into Hz.", "fix": "Add mtof @base 440 (step 2).", "pass": "mtof is there." },
+        "fail": "mtof is missing, so note numbers are never turned into Hz.",
+        "effect": "Clicking the keyboard does nothing. No frequency reaches the oscillators, so there is no pitch.", "fix": "Add mtof @base 440 (step 2).", "pass": "mtof is there." },
       { "id": "has-osc", "type": "present", "any": ["cycle~", "saw~", "rect~", "tri~"], "severity": "error",
-        "fail": "There are no oscillators, so nothing makes a sound.", "fix": "Add cycle~, saw~, rect~ and tri~ (step 4).", "pass": "Oscillators are there." },
+        "fail": "There are no oscillators, so nothing makes a sound.",
+        "effect": "You hear nothing, because nothing is making a sound.", "fix": "Add cycle~, saw~, rect~ and tri~ (step 4).", "pass": "Oscillators are there." },
       { "id": "has-selector", "type": "present", "any": ["selector~"], "severity": "error",
-        "fail": "selector~ is missing.", "fix": "Make a new object: selector~ 4 1 (step 5).", "pass": "selector~ is there." },
+        "fail": "selector~ is missing.",
+        "effect": "You hear nothing, and the Waveform menu does nothing.", "fix": "Make a new object: selector~ 4 1 (step 5).", "pass": "selector~ is there." },
       { "id": "has-line", "type": "present", "any": ["line~"], "severity": "error",
-        "fail": "line~ is missing, so the volume cannot ramp.", "fix": "Make a new object: line~ (step 6).", "pass": "line~ is there." },
+        "fail": "line~ is missing, so the volume cannot ramp.",
+        "effect": "You hear nothing. The volume never rises above zero, and the Volume (dB) box does nothing.", "fix": "Make a new object: line~ (step 6).", "pass": "line~ is there." },
       { "id": "has-mul", "type": "present", "any": ["*~"], "severity": "error",
-        "fail": "*~ is missing, so the volume cannot change the sound.", "fix": "Add *~ 0. (step 7).", "pass": "*~ is there." },
+        "fail": "*~ is missing, so the volume cannot change the sound.",
+        "effect": "The Volume (dB) box cannot make the sound louder or quieter.", "fix": "Add *~ 0. (step 7).", "pass": "*~ is there." },
       { "id": "kslider-mtof", "type": "connected", "from": ["kslider"], "to": ["mtof"], "maxHops": 3, "severity": "error", "when": ["kslider", "mtof"],
-        "fail": "The keyboard does not reach mtof.", "fix": "Connect kslider → number → mtof (step 2).", "pass": "The keyboard reaches mtof." },
+        "fail": "The keyboard does not reach mtof.",
+        "effect": "Clicking keys on the keyboard does not change the pitch.", "fix": "Connect kslider → MIDI note box → mtof (step 2).", "pass": "The keyboard reaches mtof." },
       { "id": "mtof-osc", "type": "connected", "from": ["mtof"], "to": ["cycle~", "saw~", "rect~", "tri~"], "toEach": true, "toInlet": 0, "maxHops": 2, "severity": "error", "when": ["mtof"],
-        "fail": "The frequency does not reach the left inlet of: {missing}.", "fix": "Connect the Hz flonum to the left inlet of each oscillator (step 4).", "pass": "The frequency reaches every oscillator." },
+        "fail": "The frequency does not reach the left inlet of: {missing}.",
+        "effect": "When you choose one of those waves in the Waveform menu, you hear nothing.", "fix": "Connect the Hz box to the left inlet of each oscillator (step 4).", "pass": "The frequency reaches every oscillator." },
       { "id": "osc-selector", "type": "connected", "from": ["cycle~", "saw~", "rect~", "tri~"], "fromEach": true, "to": ["selector~"], "toInletMin": 1, "maxHops": 1, "severity": "error", "when": ["selector~"],
-        "fail": "These oscillators are not connected to a sound inlet of selector~: {missing}.", "fix": "Connect each oscillator to selector~ inlets 2 to 5 (step 5).", "pass": "Every oscillator goes into selector~." },
+        "fail": "These oscillators are not connected to a sound inlet of selector~: {missing}.",
+        "effect": "When you choose one of those waves in the Waveform menu, you hear nothing.", "fix": "Connect each oscillator to selector~ inlets 2 to 5 (step 5).", "pass": "Every oscillator goes into selector~." },
       { "id": "selector-index", "type": "inletFed", "target": ["selector~"], "inlet": 0, "severity": "error", "when": ["selector~"],
-        "fail": "Nothing is connected to the left inlet of selector~, so the waveform menu cannot choose a wave.", "fix": "Connect the umenu's left outlet to the left inlet of selector~ (step 5).", "pass": "The waveform menu controls selector~." },
+        "fail": "Nothing is connected to the left inlet of selector~, so the Waveform menu cannot choose a wave.",
+        "effect": "The Waveform menu does nothing, so you cannot choose a wave or turn the sound off. Usually you hear nothing at all.", "fix": "Connect the Waveform menu's left outlet to the left inlet of selector~ (step 5).", "pass": "The Waveform menu controls selector~." },
       { "id": "selector-mul", "type": "connected", "from": ["selector~"], "to": ["*~"], "toInlet": 0, "maxHops": 1, "severity": "error", "when": ["selector~", "*~"],
-        "fail": "selector~ is not connected to the left inlet of *~.", "fix": "Connect selector~ to the left inlet of *~ (step 7).", "pass": "selector~ feeds *~." },
+        "fail": "selector~ is not connected to the left inlet of *~.",
+        "effect": "You hear nothing, because the waves never reach the volume control.", "fix": "Connect selector~ to the left inlet of *~ (step 7).", "pass": "selector~ feeds *~." },
       { "id": "line-wrong-inlet", "type": "notConnected", "from": ["line~"], "to": ["*~"], "toInlet": 0, "severity": "error", "when": ["line~", "*~"],
-        "fail": "line~ goes into the LEFT inlet of *~. The volume will do nothing.", "fix": "Delete that patch cord and connect line~ to the RIGHT inlet of *~.", "pass": "line~ does not go into the left inlet of *~." },
+        "fail": "line~ goes into the LEFT inlet of *~ instead of the RIGHT inlet.",
+        "effect": "You hear nothing, or a strange buzz, and the Volume (dB) box does nothing.", "fix": "Delete that patch cord and connect line~ to the RIGHT inlet of *~.", "pass": "line~ does not go into the left inlet of *~." },
       { "id": "line-mul", "type": "connected", "from": ["line~"], "to": ["*~"], "toInlet": 1, "maxHops": 1, "severity": "error", "when": ["line~", "*~"],
-        "fail": "line~ is not connected to the right inlet of *~.", "fix": "Connect line~'s left outlet to the right inlet of *~ (step 7).", "pass": "line~ sets the volume of *~." },
+        "fail": "line~ is not connected to the right inlet of *~.",
+        "effect": "You hear nothing. With nothing in its right inlet, *~ 0. multiplies the sound by 0.", "fix": "Connect line~'s left outlet to the right inlet of *~ (step 7).", "pass": "line~ sets the volume of *~." },
       { "id": "dbtoa-line", "type": "connected", "from": ["dbtoa"], "to": ["line~"], "toInlet": 0, "maxHops": 2, "severity": "error", "when": ["dbtoa", "line~"],
-        "fail": "dbtoa does not reach line~.", "fix": "Connect dbtoa → left inlet of pack f 20 → line~ (step 6).", "pass": "dbtoa reaches line~." },
+        "fail": "dbtoa does not reach line~.",
+        "effect": "Changing the Volume (dB) box does nothing. The volume never changes.", "fix": "Connect dbtoa → left inlet of pack f 20 → line~ (step 6).", "pass": "dbtoa reaches line~." },
       { "id": "mul-dac", "type": "connected", "from": ["*~"], "to": ["ezdac~", "dac~"], "maxHops": 1, "severity": "error", "when": ["*~"],
-        "fail": "*~ is not connected to ezdac~.", "fix": "Connect *~ to both inlets of ezdac~ (step 7).", "pass": "*~ reaches the speakers." },
+        "fail": "*~ is not connected to ezdac~.",
+        "effect": "You hear nothing, even though the scope may still show a moving wave.", "fix": "Connect *~ to both inlets of ezdac~ (step 7).", "pass": "*~ reaches the speakers." },
       { "id": "int-after-mtof", "type": "notConnected", "from": ["mtof"], "to": ["number"], "severity": "warning", "when": ["mtof"],
-        "fail": "mtof goes into a number box (whole numbers). It cuts off the decimals, so the pitch is slightly wrong.", "fix": "Use a flonum (decimal number box) after mtof.", "pass": "No whole-number box right after mtof." },
+        "fail": "mtof goes into a number box (whole numbers). It cuts off the decimals, so the pitch is slightly wrong.",
+        "effect": "Notes play slightly out of tune. For example, middle C plays at 261 Hz instead of 261.63 Hz.", "fix": "Use a flonum (decimal number box) for the Hz box.", "pass": "No whole-number box right after mtof." },
       { "id": "no-ramp", "type": "notConnected", "from": ["dbtoa"], "to": ["*~"], "severity": "warning", "when": ["dbtoa"],
-        "fail": "dbtoa goes straight into *~. The volume jumps, which makes clicks.", "fix": "Send the volume through pack f 20 and line~ instead.", "pass": "Volume changes go through a ramp." },
+        "fail": "dbtoa goes straight into *~. The volume jumps, which makes clicks.",
+        "effect": "You hear a click or pop every time you change the volume.", "fix": "Send the volume through pack f 20 and line~ instead.", "pass": "Volume changes go through a ramp." },
       { "id": "osc-bypass", "type": "notConnected", "from": ["cycle~", "saw~", "rect~", "tri~"], "to": ["*~", "ezdac~", "dac~"], "severity": "warning",
-        "fail": "An oscillator skips selector~ and goes straight to the output, so the menu cannot switch it off.", "fix": "Connect every oscillator to selector~ only.", "pass": "Every oscillator goes through selector~." },
+        "fail": "An oscillator skips selector~ and goes straight to the output, so the menu cannot switch it off.",
+        "effect": "That wave keeps playing even when you choose \"off\" in the Waveform menu.", "fix": "Connect every oscillator to selector~ only.", "pass": "Every oscillator goes through selector~." },
       { "id": "ramp-pack-right", "type": "inletFed", "target": ["pack"], "inlet": 1, "severity": "warning", "when": ["pack"],
-        "fail": "Nothing sets the ramp time (the right inlet of pack f 20 is empty). The ramp stays at 20 ms.", "fix": "Connect the ramp-time number box to the right inlet of pack f 20 (step 6).", "pass": "The ramp time is connected." },
+        "fail": "Nothing sets the ramp time (the right inlet of pack f 20 is empty). The ramp stays at 20 ms.",
+        "effect": "Changing the Ramp time box does nothing. Volume changes always take 20 ms.", "fix": "Connect the Ramp time box to the right inlet of pack f 20 (step 6).", "pass": "The ramp time is connected." },
       { "id": "stereo", "type": "inletFed", "target": ["ezdac~"], "inlet": 1, "severity": "tip", "when": ["ezdac~"],
-        "fail": "Only the left speaker gets sound.", "fix": "Connect *~ to the right inlet of ezdac~ too.", "pass": "Both speakers get sound." },
+        "fail": "Only the left speaker gets sound.",
+        "effect": "You hear the sound in your left ear (or left speaker) only.", "fix": "Connect *~ to the right inlet of ezdac~ too.", "pass": "Both speakers get sound." },
       { "id": "scope", "type": "connected", "from": ["*~"], "to": ["scope~"], "maxHops": 1, "severity": "tip", "when": ["*~", "scope~"],
-        "fail": "scope~ is not connected, so you cannot see the wave.", "fix": "Connect *~ to scope~.", "pass": "scope~ shows the wave." },
+        "fail": "scope~ is not connected, so you cannot see the wave.",
+        "effect": "The scope~ picture stays flat, even while you hear sound.", "fix": "Connect *~ to scope~.", "pass": "scope~ shows the wave." },
       { "id": "spectro", "type": "connected", "from": ["*~"], "to": ["spectroscope~"], "maxHops": 1, "severity": "tip", "when": ["*~", "spectroscope~"],
-        "fail": "spectroscope~ is not connected.", "fix": "Connect *~ to spectroscope~.", "pass": "spectroscope~ shows the frequencies." },
+        "fail": "spectroscope~ is not connected.",
+        "effect": "The spectroscope~ picture stays empty, even while you hear sound.", "fix": "Connect *~ to spectroscope~.", "pass": "spectroscope~ shows the frequencies." },
       { "id": "a4", "type": "connected", "from": ["prepend"], "to": ["mtof"], "maxHops": 1, "severity": "tip", "when": ["prepend", "mtof"],
-        "fail": "prepend base is not connected to mtof, so the A4 box does nothing.", "fix": "Connect prepend base to mtof (step 3).", "pass": "The A4 box controls mtof." },
+        "fail": "prepend base is not connected to mtof, so the A4 box does nothing.",
+        "effect": "Changing the A4 box does nothing. Every note stays tuned to A4 = 440 Hz.", "fix": "Connect prepend base to mtof (step 3).", "pass": "The A4 box controls mtof." },
       { "id": "loadbang", "type": "present", "any": ["loadbang"], "severity": "tip",
-        "fail": "There is no loadbang, so starting values are not set when the patch opens.", "fix": "Keep the loadbang → message box pairs from the starter patch.", "pass": "loadbang sets starting values." }
+        "fail": "There is no loadbang, so starting values are not set when the patch opens.",
+        "effect": "When the patch opens, the boxes start at 0 instead of their starting values. You may hear nothing until you change the Volume (dB) box and choose a wave.", "fix": "Keep the loadbang → message box pairs from the starter patch.", "pass": "loadbang sets starting values." }
     ]
   },
   "ai": {

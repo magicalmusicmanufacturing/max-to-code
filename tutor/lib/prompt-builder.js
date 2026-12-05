@@ -72,7 +72,7 @@
   };
 
   /**
-   * opts = { module, step, question, level (1-3), patchSummary, patchJson, checkSummary, checkProblems:[{severity,message,fix}] }
+   * opts = { module, step, question, level (1-3), patchSummary, patchJson, checkSummary, checkProblems:[{severity,message,effect,fix}] }
    */
   function help(opts) {
     var m = opts.module;
@@ -101,7 +101,7 @@
     if (opts.checkSummary) {
       parts.push("", "## The tutor's automatic patch check", opts.checkSummary);
       if (opts.checkProblems && opts.checkProblems.length) {
-        parts.push(list(opts.checkProblems.map(function (p) { return "[" + p.severity + "] " + p.message; })));
+        parts.push(list(opts.checkProblems.map(function (p) { return "[" + p.severity + "] " + p.message + (p.effect ? " What happens: " + p.effect : ""); })));
       }
     }
     if (opts.patchSummary) {

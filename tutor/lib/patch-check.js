@@ -179,6 +179,7 @@
         id: rule.id,
         severity: rule.severity || "warning",
         message: String(r.ok ? rule.pass : rule.fail).replace("{missing}", r.missing || "some objects"),
+        effect: rule.effect || "",
         fix: rule.fix || ""
       };
       (r.ok ? passed : problems).push(item);
