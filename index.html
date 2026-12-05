@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max to Code</title>
+<meta name="description" content="Teaching materials that take adult beginners from building music tools in Max to vibe-coding the same tools as web apps, with a companion tutor.">
+<style>
+  :root {
+    --bg: #f7f6f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #5a5a62; --line: #d9d6cf;
+    --accent: #1f5fcc; --accent-ink: #ffffff; --ok-bg: #e5f4ec; --ok: #0f6b3e; --chip: #f0eee8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141417; --panel: #1e1e23; --ink: #ececf1; --muted: #a8a8b3; --line: #34343c;
+      --accent: #8ab8ff; --accent-ink: #0b0b0d; --ok-bg: #12301f; --ok: #7ee2a8; --chip: #26262c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 36px 0 12px; }
+  h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 46em; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0; list-style: none; counter-reset: s; }
+  .flow li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; counter-increment: s; }
+  .flow li::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 6px; }
+  .flow strong { display: block; }
+  @media (max-width: 760px) { .flow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .flow { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .badge { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .badge.ready { background: var(--ok-bg); color: var(--ok); }
+  .links { list-style: none; padding: 0; margin: 6px 0 0; }
+  .links li { margin: 4px 0; }
+  .button { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; }
+  .muted { color: var(--muted); }
+  footer { margin-top: 48px; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Max to Code</h1>
+  <p class="lede">Build a small music tool in Max. Describe it in a spec sheet. Ask an AI tool to build the same tool as a web page. Then compare the two. For adult beginners with no coding background.</p>
+  <p><a class="button" href="tutor/index.html">Open the tutor</a></p>
+
+  <h2>How each assignment works</h2>
+  <ol class="flow">
+    <li><strong>Build it in Max</strong>Patch the tool from a starter patch, one step at a time.</li>
+    <li><strong>Write the spec</strong>List every control: unit, range, starting value.</li>
+    <li><strong>Vibe-code it</strong>Turn the spec into a prompt for Claude or any AI tool.</li>
+    <li><strong>Compare</strong>Play the Max patch, your web app and the reference app side by side.</li>
+  </ol>
+
+  <h2>Assignments</h2>
+  <div class="cards">
+    <article class="card">
+      <span class="badge ready">Ready</span>
+      <h3>1. Tone generator</h3>
+      <p>Play one steady tone. Choose the note, the wave shape and the volume.</p>
+      <ul class="links">
+        <li><a href="assignments/01-tone-generator/handout.html">Handout</a></li>
+        <li><a href="tutor/index.html#module=01-tone-generator">Tutor module</a></li>
+        <li><a href="assignments/01-tone-generator/reference-app/index.html">Reference web app</a></li>
+        <li><a href="assignments/01-tone-generator/starter.maxpat" download>starter.maxpat</a> · <a href="assignments/01-tone-generator/solution.maxpat" download>solution.maxpat</a></li>
+        <li><a href="assignments/01-tone-generator/spec-sheet-template.md" download>Spec-sheet template</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <span class="badge">Coming soon</span>
+      <h3>2. Random melody generator</h3>
+      <p>Random melodies that stay inside a scale, a range and a tempo you choose.</p>
+    </article>
+    <article class="card">
+      <span class="badge">Coming soon</span>
+      <h3>3. Canon machine</h3>
+      <p>A short melody played against delayed, transposed copies of itself.</p>
+    </article>
+  </div>
+
+  <h2>Before you start</h2>
+  <ul>
+    <li><strong>Ear safety:</strong> turn your speakers or headphones down before turning audio on. Everything here starts at −20 dB and ramps volume changes.</li>
+    <li><strong>Max:</strong> start the free 30-day demo on the first day of the Max unit. After it ends, Max opens and edits patches but cannot save; the tutor keeps a copy of your patch in your browser instead.</li>
+    <li><strong>Privacy:</strong> the tutor saves your work only in your own browser. Nothing is uploaded.</li>
+  </ul>
+
+  <footer>
+    <p>Teaching materials by Alexander Zhu for non-credit students at Pierce College. Max is a product of Cycling '74; these materials are independent of it. <a href="https://github.com/magicalmusicmanufacturing/max-to-code">Source on GitHub</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
