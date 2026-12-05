@@ -213,7 +213,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						62.0,
-						298.0,
+						303.0,
 						85.0,
 						22.0
 					],
@@ -283,7 +283,7 @@
 					"maxclass": "number",
 					"patching_rect": [
 						160.0,
-						262.0,
+						296.0,
 						50.0,
 						22.0
 					],
@@ -303,8 +303,8 @@
 					"id": "obj-15",
 					"maxclass": "comment",
 					"patching_rect": [
-						300.0,
-						262.0,
+						220.0,
+						296.0,
 						390.0,
 						20.0
 					],
@@ -319,7 +319,7 @@
 					"maxclass": "newobj",
 					"patching_rect": [
 						160.0,
-						330.0,
+						335.0,
 						95.0,
 						22.0
 					],
@@ -337,7 +337,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						265.0,
-						330.0,
+						335.0,
 						430.0,
 						34.0
 					],
@@ -353,7 +353,7 @@
 					"maxclass": "flonum",
 					"patching_rect": [
 						160.0,
-						365.0,
+						370.0,
 						80.0,
 						22.0
 					],
@@ -373,7 +373,7 @@
 					"maxclass": "comment",
 					"patching_rect": [
 						250.0,
-						365.0,
+						370.0,
 						440.0,
 						34.0
 					],
@@ -638,15 +638,15 @@
 					"id": "obj-34",
 					"maxclass": "comment",
 					"patching_rect": [
-						160.0,
-						562.0,
-						403.0,
-						34.0
+						30.0,
+						525.0,
+						125.0,
+						48.0
 					],
-					"text": "selector~ 4 1: 4 inputs, input 1 open at start. 0 = all closed (silence).",
+					"text": "selector~ 4 1: 4 inputs, input 1 open at start.",
 					"numinlets": 1,
 					"numoutlets": 0,
-					"linecount": 2
+					"linecount": 3
 				}
 			},
 			{

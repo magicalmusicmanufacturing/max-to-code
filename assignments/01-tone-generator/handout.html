@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 1: Tone generator</title>
+<meta name="description" content="Student handout: Assignment 1: Tone generator. Build it in Max, write a spec sheet, vibe-code the web version, compare.">
+<!-- Generated from handout.md by tools/build_handout.py. Edit the .md, then re-run the script. -->
+<style>
+  :root {
+    --bg: #f7f6f2; --panel: #ffffff; --ink: #1d1d1f; --muted: #5a5a62; --line: #d9d6cf;
+    --accent: #1f6feb; --warn-bg: #fff4d6; --warn-ink: #5c4300; --check-bg: #e8f5ee; --check-ink: #0f5132;
+    --code-bg: #efede7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141417; --panel: #1e1e23; --ink: #ececf1; --muted: #a8a8b3; --line: #34343c;
+      --accent: #8ab8ff; --warn-bg: #3a3014; --warn-ink: #ffe3a1; --check-bg: #12301f; --check-ink: #b6efcd;
+      --code-bg: #2a2a31;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav.top { font-size: .9rem; margin-bottom: 8px; }
+  nav.top a, a { color: var(--accent); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 8px 0 12px; }
+  h2 { font-size: 1.45rem; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+  li { margin: 4px 0; }
+  ol li::marker { font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 12px; border-radius: 8px; overflow-x: auto; }
+  pre code { padding: 0; background: none; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); }
+  .callout { background: var(--panel); border-left: 4px solid var(--accent); padding: 4px 16px; border-radius: 6px; margin: 16px 0; }
+  .callout.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #d99a00; }
+  .check { background: var(--check-bg); color: var(--check-ink); padding: 8px 12px; border-radius: 6px; }
+  figure { margin: 16px 0; }
+  figure.diagram img { max-width: 100%; height: auto; display: block; }
+  .shot-placeholder { border: 2px dashed var(--line); border-radius: 8px; padding: 20px; text-align: center; color: var(--muted); background: var(--panel); }
+  .shot-placeholder span { display: block; font-weight: 600; margin-bottom: 4px; }
+  .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; }
+  .toc ul { margin: 4px 0; padding-left: 20px; }
+  .files a { margin-right: 12px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media print {
+    body { background: #fff; color: #000; font-size: 12pt; }
+    nav.top, .toc, .files { display: none; }
+    h2 { break-before: auto; }
+    .shot-placeholder { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Site"><a href="../../index.html">All materials</a> · <a href="../../tutor/index.html#module=01-tone-generator">Tutor</a> · <a href="reference-app/index.html">Reference web app</a></nav>
+<h1>Assignment 1: Tone generator</h1>
+<p class="files"><strong>Download:</strong> <a href="starter.maxpat" download>starter.maxpat</a> <a href="solution.maxpat" download>solution.maxpat</a> <a href="spec-sheet-template.md" download>spec-sheet-template.md</a></p>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-plan">The plan</a></li><li><a href="#part-a-build-it-in-max">Part A: Build it in Max</a></li><li><a href="#part-b-write-the-spec-sheet">Part B: Write the spec sheet</a></li><li><a href="#part-c-vibe-code-the-web-version">Part C: Vibe-code the web version</a></li><li><a href="#part-d-compare">Part D: Compare</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
+<p>Build a simple instrument in Max that plays one steady tone. Choose the note, the wave shape and the volume. Then describe your instrument in a spec sheet and use an AI tool to build the same instrument as a web page.</p>
+<p><strong>Time:</strong> about 2 to 3 hours, in two sessions.</p>
+<p><strong>You will hand in:</strong></p>
+<ol><li>Your patch, pasted as text (Part A, step 8).</li><li>A screenshot of your patch while it plays.</li><li>Your filled-in spec sheet (Part B).</li><li>Your web app as an <code>.html</code> file or a link (Part C).</li><li>Three to five sentences comparing the two versions (Part D).</li></ol>
+<p><strong>Files for this assignment:</strong></p>
+<ul><li><code>starter.maxpat</code>: the patch you start from.</li><li><code>solution.maxpat</code>: the finished patch. Open it only to check your work.</li><li><code>spec-sheet-template.md</code>: the spec sheet for Part B.</li><li><code>reference-app/index.html</code>: a finished web version to compare with yours.</li><li>The tutor web app: step-by-step help, hints, a patch checker and a prompt builder.</li></ul>
+<aside class="callout warn"><p><strong>Ear safety.</strong> Turn your speakers or headphones down before you turn audio on. The patch starts at −20 dB, which is quiet. Raise the volume slowly. If anything sounds harsh or too loud, turn audio off at once. Take the headphones off your ears the first time you turn audio on.</p></aside>
+<h2 id="before-you-start">Before you start</h2>
+<h3 id="about-the-max-demo">About the Max demo</h3>
+<p>Max is free to try for 30 days. Start the 30-day demo on the first day of the Max unit, not before, so the demo lasts the whole unit.</p>
+<p>After the 30 days, Max still opens and edits patches, but it <strong>cannot save</strong>. That is fine for this class:</p>
+<ul><li>The tutor app keeps a copy of your patch in your browser.</li><li>The tutor can download your patch as a <code>.maxpat</code> file, which Max can open.</li><li>You hand in your patch as pasted text and a screenshot, not as a saved file.</li></ul>
+<h3 id="words-you-will-see">Words you will see</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><strong>Patch</strong></td><td>A Max program. You build it by placing boxes and connecting them with lines.</td></tr><tr><td><strong>Object</strong></td><td>A box that does one job, such as making a tone. Its name is typed inside the box.</td></tr><tr><td><strong>Patch cord</strong></td><td>A line that connects two objects. Information flows along it from top to bottom.</td></tr><tr><td><strong>Outlet</strong></td><td>A small dark spot on the bottom edge of an object. Information leaves here.</td></tr><tr><td><strong>Inlet</strong></td><td>A small dark spot on the top edge of an object. Information arrives here.</td></tr><tr><td><strong>Hot and cold inlets</strong></td><td>The left inlet is "hot": a value there makes the object send a result right away. Other inlets are "cold": they store a value and wait.</td></tr><tr><td><strong>Locked and unlocked</strong></td><td>Unlocked (edit mode) lets you add, move and connect objects. Locked lets you click and play. Switch with Cmd-E (Mac) or Ctrl-E (Windows).</td></tr><tr><td><strong>Number box</strong></td><td>A box that shows a whole number (<code>number</code>) or a decimal number (<code>flonum</code>).</td></tr><tr><td><strong>Message box</strong></td><td>A box that sends the text inside it when clicked or when it gets a "bang".</td></tr><tr><td><strong>Bang</strong></td><td>A "go" signal. It tells an object to do its job now.</td></tr><tr><td><strong>Signal</strong></td><td>Sound, as a stream of numbers. Objects that work with sound end in a tilde, like <code>cycle~</code>. Their patch cords look striped.</td></tr><tr><td><strong>MIDI note number</strong></td><td>A whole number for each piano key, from 0 to 127. Middle C is 60. The A above it (A4) is 69.</td></tr><tr><td><strong>Frequency (Hz)</strong></td><td>How many times a wave repeats each second. More Hz sounds higher. Hz is short for hertz.</td></tr><tr><td><strong>Amplitude</strong></td><td>How big the wave is, from 0 (silent) to 1 (full volume).</td></tr><tr><td><strong>Decibel (dB)</strong></td><td>A volume scale that matches how ears hear. 0 dB is full volume. −20 dB is quieter. −70 dB is almost silent.</td></tr><tr><td><strong>Ramp</strong></td><td>A short glide from one value to another, instead of a jump. Jumps in volume make clicks.</td></tr><tr><td><strong>DSP</strong></td><td>Short for digital signal processing. In Max it means "audio on". The speaker button turns it on and off.</td></tr></tbody></table></div>
+<h2 id="the-plan">The plan</h2>
+<p>Here is the path the sound takes. Read it from top to bottom. Plain lines carry numbers. Striped lines carry sound.</p>
+<figure class="diagram"><img src="signal-flow.svg" alt="Signal flow: keyboard to mtof to four oscillators, through selector~, multiplied by the ramped volume, out to the speakers and scopes"></figure>
+<p>The same plan in words:</p>
+<pre><code>kslider (keyboard) -&gt; number (MIDI note) -&gt; mtof -&gt; flonum (Hz)
+flonum (Hz) -&gt; cycle~ / saw~ / rect~ / tri~ (four wave shapes)
+umenu (waveform menu) -&gt; selector~ 4 1 (lets one wave through)
+flonum (dB) -&gt; dbtoa -&gt; pack f 20 -&gt; line~ (volume, ramped)
+selector~ -&gt; *~ &lt;- line~
+*~ -&gt; ezdac~ (speakers), scope~, spectroscope~</code></pre>
+<h2 id="part-a-build-it-in-max">Part A: Build it in Max</h2>
+<p>Do one step at a time. Each step ends with a check. If the check fails, use the tutor's "Something's wrong" section.</p>
+<h3 id="step-1-open-the-starter-patch">Step 1: Open the starter patch</h3>
+<ol><li>Open Max.</li><li>Choose <strong>File → Open</strong>.</li><li>Select <code>starter.maxpat</code> and click <strong>Open</strong>.</li><li>Read the comments in the patch. Comments are the plain text without a box around it.</li><li>Press Cmd-E (Mac) or Ctrl-E (Windows) to unlock the patch. The objects now show their inlets and outlets.</li></ol>
+<figure class="shot-placeholder"><span>Screenshot to come</span><figcaption>the starter patch, unlocked, with no patch cords</figcaption></figure>
+<p class="check"><strong>Check:</strong> You can see five numbered sections. Two places say "TO DO".</p>
+<h3 id="step-2-connect-the-keyboard-to-mtof">Step 2: Connect the keyboard to mtof</h3>
+<p><code>kslider</code> is an on-screen keyboard. It sends the MIDI note number of the key you click. <code>mtof</code> (MIDI to frequency) turns a note number into Hz.</p>
+<ol><li>Hover over the left outlet of <code>kslider</code>. A small circle appears.</li><li>Drag from that outlet to the inlet of the <code>number</code> box below it. Let go. A patch cord appears.</li><li>Connect the <code>number</code> box's left outlet to the inlet of <code>mtof @base 440</code>.</li><li>Connect the outlet of <code>mtof</code> to the inlet of the <code>flonum</code> box below it.</li><li>Connect the <code>loadbang</code> above the <code>60</code> message box to the <code>60</code> message box.</li><li>Connect the <code>60</code> message box to the <code>number</code> box.</li><li>Lock the patch (Cmd-E or Ctrl-E).</li><li>Click a key on the keyboard.</li></ol>
+<figure class="shot-placeholder"><span>Screenshot to come</span><figcaption>the pitch section with four patch cords</figcaption></figure>
+<p class="check"><strong>Check:</strong> The number box shows the note number. The <code>flonum</code> box shows the frequency. Middle C (60) shows 261.63.</p>
+<p><code>loadbang</code> sends a bang once, when the patch opens. Here it sets the starting note to 60.</p>
+<h3 id="step-3-connect-the-reference-pitch">Step 3: Connect the reference pitch</h3>
+<p>The reference pitch is the frequency of A4 (note 69). Most music uses 440 Hz. Some orchestras use 442 Hz. Early-music groups often use 415 Hz.</p>
+<ol><li>Unlock the patch.</li><li>Connect the <code>loadbang</code> in the left column to the <code>440</code> message box below it.</li><li>Connect the <code>440</code> message box to the <code>flonum</code> box below it.</li><li>Connect that <code>flonum</code> box to the inlet of <code>t b f</code>.</li><li>Connect the <strong>right</strong> outlet of <code>t b f</code> to the inlet of <code>prepend base</code>.</li><li>Connect the outlet of <code>prepend base</code> to the inlet of <code>mtof @base 440</code>.</li><li>Connect the <strong>left</strong> outlet of <code>t b f</code> to the inlet of the MIDI note <code>number</code> box.</li><li>Lock the patch.</li><li>Change the reference pitch box to 442. Drag up on it, or click it, type 442 and press Return.</li></ol>
+<p class="check"><strong>Check:</strong> The Hz box changes when the reference pitch changes. With note 69, it shows the reference pitch exactly.</p>
+<p><code>t b f</code> is short for <code>trigger bang float</code>. It sends its outputs from right to left. First the new A4 value goes to <code>mtof</code>. Then a bang tells the note box to send its note again, so the Hz updates.</p>
+<h3 id="step-4-connect-the-oscillators">Step 4: Connect the oscillators</h3>
+<p>An oscillator is an object that makes a repeating wave. Each of these makes a different wave shape:</p>
+<ul><li><code>cycle~</code>: sine wave, a smooth, pure tone.</li><li><code>saw~</code>: sawtooth wave, bright and buzzy.</li><li><code>rect~</code>: square wave, hollow, like an old video game.</li><li><code>tri~</code>: triangle wave, soft, between sine and square.</li></ul>
+<ol><li>Unlock the patch.</li><li>Connect the Hz <code>flonum</code> box to the left inlet of <code>cycle~</code>.</li><li>Connect the Hz <code>flonum</code> box to the left inlet of <code>saw~</code>.</li><li>Connect the Hz <code>flonum</code> box to the left inlet of <code>rect~</code>.</li><li>Connect the Hz <code>flonum</code> box to the left inlet of <code>tri~</code>.</li></ol>
+<p class="check"><strong>Check:</strong> Four patch cords leave the Hz box. Each goes into a <strong>left</strong> inlet.</p>
+<h3 id="step-5-choose-the-waveform-with-selector">Step 5: Choose the waveform with selector~</h3>
+<p><code>selector~</code> lets one of its sound inputs through and blocks the others. You tell it which one with a number in its left inlet. The number 0 closes all inputs, which gives silence.</p>
+<ol><li>Find the "TO DO (step 5)" comment, below the waveform menu.</li><li>Click the comment once to select it.</li><li>Press Delete. The comment disappears.</li><li>Point the mouse at the empty spot where the comment was.</li><li>Press N. An empty object box appears.</li><li>Type <code>selector~ 4 1</code>. This means "4 inputs, start with input 1 open".</li><li>Click an empty part of the patch. The box now has five inlets.</li><li>If the box is narrow, drag its right edge until it reaches under <code>tri~</code>.</li><li>Connect <code>cycle~</code> to the second inlet of <code>selector~</code> (input 1).</li><li>Connect <code>saw~</code> to the third inlet (input 2).</li><li>Connect <code>rect~</code> to the fourth inlet (input 3).</li><li>Connect <code>tri~</code> to the fifth inlet (input 4).</li><li>Connect the left outlet of the <code>umenu</code> (the waveform menu) to the <strong>left</strong> inlet of <code>selector~</code>.</li><li>Connect the <code>loadbang</code> above the waveform menu to the <code>1</code> message box.</li><li>Connect the <code>1</code> message box to the <code>umenu</code>.</li></ol>
+<p>Tip: hover over an inlet to see what it does.</p>
+<figure class="shot-placeholder"><span>Screenshot to come</span><figcaption>selector~ with five patch cords coming in</figcaption></figure>
+<p class="check"><strong>Check:</strong> The menu shows "sine". The menu's first item, "off", is item number 0.</p>
+<h3 id="step-6-build-the-volume-control-with-line">Step 6: Build the volume control with line~</h3>
+<p>Volume is set in decibels. <code>dbtoa</code> (dB to amplitude) turns dB into a number from 0 to 1. <code>pack f 20</code> joins the volume and the ramp time into a pair such as <code>0.1 20</code>. <code>line~</code> reads that pair and glides to 0.1 over 20 milliseconds.</p>
+<ol><li>Find the "TO DO (step 6)" comment, below <code>pack f 20</code>.</li><li>Click the comment once to select it.</li><li>Press Delete.</li><li>Point the mouse at the empty spot where the comment was.</li><li>Press N.</li><li>Type <code>line~</code>.</li><li>Click an empty part of the patch.</li><li>Connect the <code>loadbang</code> under "Volume (dB)" to the <code>-20</code> message box.</li><li>Connect the <code>-20</code> message box to the dB <code>flonum</code> box.</li><li>Connect the dB <code>flonum</code> box to <code>dbtoa</code>.</li><li>Connect <code>dbtoa</code> to the <strong>left</strong> inlet of <code>pack f 20</code>.</li><li>Connect the <code>loadbang</code> under "Ramp time" to the <code>20</code> message box.</li><li>Connect the <code>20</code> message box to the ramp-time <code>number</code> box.</li><li>Connect the ramp-time <code>number</code> box to the <strong>right</strong> inlet of <code>pack f 20</code>.</li><li>Connect <code>pack f 20</code> to the left inlet of <code>line~</code>.</li></ol>
+<p class="check"><strong>Check:</strong> Hover over the outlet of <code>line~</code>. It says it sends a signal.</p>
+<h3 id="step-7-connect-the-output">Step 7: Connect the output</h3>
+<p><code>*~</code> (times) multiplies two signals. Here it multiplies the wave by the volume. <code>ezdac~</code> is the speaker button: it sends sound to your speakers.</p>
+<ol><li>Connect the outlet of <code>selector~</code> to the <strong>left</strong> inlet of <code>*~ 0.</code>.</li><li>Connect the left outlet of <code>line~</code> to the <strong>right</strong> inlet of <code>*~ 0.</code>.</li><li>Connect the outlet of <code>*~ 0.</code> to the left inlet of <code>ezdac~</code>.</li><li>Connect the outlet of <code>*~ 0.</code> to the right inlet of <code>ezdac~</code>.</li><li>Connect the outlet of <code>*~ 0.</code> to the left inlet of <code>scope~</code>.</li><li>Connect the outlet of <code>*~ 0.</code> to the left inlet of <code>spectroscope~</code>.</li></ol>
+<figure class="shot-placeholder"><span>Screenshot to come</span><figcaption>the output section with all patch cords</figcaption></figure>
+<p class="check"><strong>Check:</strong> Six patch cords leave the top half of the patch and reach the output section. Signal cords look striped.</p>
+<h3 id="step-8-test-it-and-keep-a-copy">Step 8: Test it and keep a copy</h3>
+<ol><li>Turn your speakers or headphones down.</li><li>Lock the patch.</li><li>Click each of the five message boxes under a <code>loadbang</code>: <code>60</code>, <code>440</code>, <code>1</code>, <code>-20</code> and <code>20</code>. This sets the starting values. (When the patch opens next time, the <code>loadbang</code> objects do this for you.)</li><li>Click the speaker button (<code>ezdac~</code>). Audio turns on.</li><li>Click a key. You hear a tone. Raise your speaker volume slowly if needed.</li><li>Choose each item in the waveform menu. Watch <code>scope~</code> change shape.</li><li>Change the dB box from −20 to −30. The tone gets quieter without a click.</li><li>Choose "off" in the menu. The sound stops.</li><li>Unlock the patch.</li><li>Press Cmd-A (Mac) or Ctrl-A (Windows) to select everything.</li><li>Press Cmd-C or Ctrl-C to copy.</li><li>Open the tutor, go to <strong>My patch</strong>, and paste.</li><li>Click <strong>Check my patch</strong>.</li><li>Click <strong>Save in this browser</strong>.</li><li>Take a screenshot of your locked patch while it plays.</li><li>If your copy of Max can save, choose <strong>File → Save As</strong> and save the patch too.</li></ol>
+<figure class="shot-placeholder"><span>Screenshot to come</span><figcaption>the finished patch, locked, playing a sine wave</figcaption></figure>
+<p class="check"><strong>Check:</strong> The tutor's patch check shows no red items.</p>
+<p>If your copy of Max cannot save, reopen your patch with the tutor's <strong>Download as .maxpat</strong> button. You can also copy the patch text in the tutor, then choose <strong>File → New From Clipboard</strong> in Max.</p>
+<h2 id="part-b-write-the-spec-sheet">Part B: Write the spec sheet</h2>
+<p>A spec sheet (short for specification) is a plain description of what a tool does. It lists every control, its unit, its range and its starting value. A good spec sheet lets someone build the same tool without seeing your patch.</p>
+<ol><li>Open <code>spec-sheet-template.md</code>, or open the <strong>Spec sheet</strong> section of the tutor.</li><li>Fill in one row for each control in your patch.</li><li>Use your patch to find each value. For example, look at the dB box's range, or the message box under <code>loadbang</code>.</li><li>Fill in the parts about behaviour and safety.</li></ol>
+<p class="check"><strong>Check:</strong> Every row has a unit, a range and a default.</p>
+<h2 id="part-c-vibe-code-the-web-version">Part C: Vibe-code the web version</h2>
+<p>"Vibe-coding" means describing a tool in plain words and letting an AI tool write the code. You test the result and ask for changes. You do not need to read the code, but you should test everything.</p>
+<p>This class uses Claude by default. You may use any AI tool you like.</p>
+<ol><li>In the tutor's <strong>Spec sheet</strong> section, click <strong>Build prompt</strong>.</li><li>Click <strong>Copy prompt</strong>.</li><li>Open Claude (claude.ai) or your chosen AI tool.</li><li>Paste the prompt and send it.</li><li>If the AI shows a preview, try it there. If it gives you code instead, copy the code into a plain text file named <code>tone-generator.html</code> and open that file in your browser.</li><li>Click the page's Start Audio button. Browsers stay silent until you click on the page, just like Max stays silent until you turn DSP on.</li><li>Test each control against your spec sheet.</li><li>Ask the AI for one fix at a time. Describe what you see and what you expected.</li></ol>
+<p class="check"><strong>Check:</strong> Every row of your spec sheet works in the web version.</p>
+<h2 id="part-d-compare">Part D: Compare</h2>
+<p>Open three things side by side: your Max patch, your web app, and the reference web app (<code>reference-app/index.html</code>).</p>
+<p>Answer in three to five sentences:</p>
+<ol><li>Which version was easier to build? Why?</li><li>Which version is easier to change later?</li><li>Name one thing that works differently in the web version.</li><li>Did your spec sheet leave anything out? How did the AI fill the gap?</li></ol>
+<p><strong>Try this (optional):</strong> The reference app has a "Just intonation" setting. It tunes notes to simple ratios above C. Play C, E and G one after another in each tuning. Can you hear a difference?</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>No sound at all</td><td>Audio (DSP) is off, or Max is using the wrong output</td><td>Click the speaker button. Then check <strong>Options → Audio Status</strong> and choose your speakers or headphones.</td></tr><tr><td>No sound on the first menu item</td><td>Item 0 of the menu is "off"</td><td>Choose sine, sawtooth, square or triangle.</td></tr><tr><td>Pitch jumps or the Hz shows whole numbers</td><td>A <code>number</code> box is used after <code>mtof</code></td><td>Use a <code>flonum</code> box for Hz.</td></tr><tr><td>Clicks when the volume changes</td><td>No <code>line~</code> ramp</td><td>Send the volume through <code>pack f 20</code> and <code>line~</code>.</td></tr><tr><td>You cannot move or connect objects</td><td>The patch is locked</td><td>Press Cmd-E or Ctrl-E.</td></tr><tr><td>The volume control does nothing</td><td><code>line~</code> goes into the left inlet of <code>*~</code></td><td>Connect <code>line~</code> to the <strong>right</strong> inlet of <code>*~</code>.</td></tr></tbody></table></div>
+<p>The tutor has more fixes, plus hints for every step.</p>
+</main>
+</body>
+</html>

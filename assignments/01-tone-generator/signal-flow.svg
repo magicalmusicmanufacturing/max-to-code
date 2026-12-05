@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" width="740" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Tone generator signal flow</title>
+  <desc id="d">kslider sends a MIDI note to a number box, then mtof, then a flonum showing Hz. The Hz goes to four oscillators: cycle~, saw~, rect~ and tri~. A umenu picks which oscillator selector~ lets through. A dB flonum goes to dbtoa, pack f 20 and line~. selector~ and line~ meet at *~, which feeds ezdac~, scope~ and spectroscope~.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #3a3a40; stroke-width: 1.5; }
+    .sig { fill: #fff6d6; }
+    .txt { font: 14px ui-monospace, Menlo, Consolas, monospace; fill: #1d1d1f; }
+    .lab { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #5a5a62; }
+    .ctl { stroke: #3a3a40; stroke-width: 1.6; fill: none; }
+    .aud { stroke: #b07d00; stroke-width: 3; fill: none; stroke-dasharray: 7 3; }
+    .bg { fill: #f7f6f2; }
+    .head { fill: #3a3a40; }
+    .headsig { fill: #b07d00; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #141417; }
+      .box { fill: #1e1e23; stroke: #c9c9d1; }
+      .sig { fill: #3a3014; }
+      .txt { fill: #ececf1; }
+      .lab { fill: #a8a8b3; }
+      .ctl { stroke: #c9c9d1; }
+      .head { fill: #c9c9d1; }
+      .aud { stroke: #f5b301; }
+      .headsig { fill: #f5b301; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="headsig" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="740" height="470" rx="10"/>
+
+  <!-- Pitch row -->
+  <text class="lab" x="20" y="22">1. Pitch</text>
+  <rect class="box" x="20" y="32" width="100" height="34" rx="4"/><text class="txt" x="70" y="54" text-anchor="middle">kslider</text>
+  <rect class="box" x="155" y="32" width="90" height="34" rx="4"/><text class="txt" x="200" y="54" text-anchor="middle">number</text>
+  <rect class="box" x="280" y="32" width="150" height="34" rx="4"/><text class="txt" x="355" y="54" text-anchor="middle">mtof @base 440</text>
+  <rect class="box" x="465" y="32" width="100" height="34" rx="4"/><text class="txt" x="515" y="54" text-anchor="middle">flonum Hz</text>
+  <path class="ctl" d="M120 49H153" marker-end="url(#a)"/>
+  <path class="ctl" d="M245 49H278" marker-end="url(#a)"/>
+  <path class="ctl" d="M430 49H463" marker-end="url(#a)"/>
+
+  <!-- Oscillators -->
+  <text class="lab" x="20" y="136">2. Oscillators</text><text class="lab" x="20" y="152">same Hz, 4 shapes</text>
+  <rect class="box sig" x="140" y="122" width="90" height="34" rx="4"/><text class="txt" x="185" y="144" text-anchor="middle">cycle~</text>
+  <rect class="box sig" x="245" y="122" width="90" height="34" rx="4"/><text class="txt" x="290" y="144" text-anchor="middle">saw~</text>
+  <rect class="box sig" x="350" y="122" width="90" height="34" rx="4"/><text class="txt" x="395" y="144" text-anchor="middle">rect~</text>
+  <rect class="box sig" x="455" y="122" width="90" height="34" rx="4"/><text class="txt" x="500" y="144" text-anchor="middle">tri~</text>
+  <path class="ctl" d="M500 66L190 120" marker-end="url(#a)"/>
+  <path class="ctl" d="M505 66L292 120" marker-end="url(#a)"/>
+  <path class="ctl" d="M510 66L397 120" marker-end="url(#a)"/>
+  <path class="ctl" d="M515 66L502 120" marker-end="url(#a)"/>
+
+  <!-- Waveform choice -->
+  <text class="lab" x="20" y="200">3. Waveform</text>
+  <rect class="box" x="20" y="210" width="90" height="34" rx="4"/><text class="txt" x="65" y="232" text-anchor="middle">umenu</text>
+  <rect class="box sig" x="140" y="210" width="405" height="34" rx="4"/><text class="txt" x="342" y="232" text-anchor="middle">selector~ 4 1</text>
+  <path class="ctl" d="M110 227H138" marker-end="url(#a)"/>
+  <path class="aud" d="M185 156V208" marker-end="url(#s)"/>
+  <path class="aud" d="M290 156V208" marker-end="url(#s)"/>
+  <path class="aud" d="M395 156V208" marker-end="url(#s)"/>
+  <path class="aud" d="M500 156V208" marker-end="url(#s)"/>
+  <text class="lab" x="20" y="262">0 = off (silence)</text>
+
+  <!-- Gain column -->
+  <text class="lab" x="600" y="22">4. Volume</text>
+  <rect class="box" x="600" y="32" width="120" height="34" rx="4"/><text class="txt" x="660" y="54" text-anchor="middle">flonum dB</text>
+  <rect class="box" x="600" y="92" width="120" height="34" rx="4"/><text class="txt" x="660" y="114" text-anchor="middle">dbtoa</text>
+  <rect class="box" x="600" y="152" width="120" height="34" rx="4"/><text class="txt" x="660" y="174" text-anchor="middle">pack f 20</text>
+  <rect class="box sig" x="600" y="212" width="120" height="34" rx="4"/><text class="txt" x="660" y="234" text-anchor="middle">line~</text>
+  <path class="ctl" d="M660 66V90" marker-end="url(#a)"/>
+  <path class="ctl" d="M660 126V150" marker-end="url(#a)"/>
+  <path class="ctl" d="M660 186V210" marker-end="url(#a)"/>
+  <text class="lab" x="600" y="292">ramped, no clicks</text>
+
+  <!-- Multiply -->
+  <rect class="box sig" x="300" y="300" width="90" height="34" rx="4"/><text class="txt" x="345" y="322" text-anchor="middle">*~</text>
+  <path class="aud" d="M320 244V298" marker-end="url(#s)"/>
+  <path class="aud" d="M660 246L374 298" marker-end="url(#s)"/>
+  <text class="lab" x="400" y="322">wave × volume</text>
+
+  <!-- Output -->
+  <text class="lab" x="20" y="380">5. Output</text>
+  <rect class="box sig" x="140" y="390" width="100" height="34" rx="4"/><text class="txt" x="190" y="412" text-anchor="middle">scope~</text>
+  <rect class="box sig" x="270" y="390" width="150" height="34" rx="4"/><text class="txt" x="345" y="412" text-anchor="middle">spectroscope~</text>
+  <rect class="box sig" x="450" y="390" width="100" height="34" rx="4"/><text class="txt" x="500" y="412" text-anchor="middle">ezdac~</text>
+  <path class="aud" d="M330 334L195 388" marker-end="url(#s)"/>
+  <path class="aud" d="M345 334V388" marker-end="url(#s)"/>
+  <path class="aud" d="M360 334L495 388" marker-end="url(#s)"/>
+
+  <!-- Legend -->
+  <path class="ctl" d="M20 452H60"/><text class="lab" x="68" y="456">numbers (control)</text>
+  <path class="aud" d="M200 452H240"/><text class="lab" x="248" y="456">sound (signal)</text>
+</svg>

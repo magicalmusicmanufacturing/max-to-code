@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone Generator (web version)</title>
+<meta name="description" content="Reference web app for Assignment 1: the same tone generator as the Max patch, built with the Web Audio API.">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --panel: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #5a5a62;
+    --line: #d9d6cf;
+    --accent: #1f6feb;
+    --accent-ink: #ffffff;
+    --key-white: #ffffff;
+    --key-black: #26262b;
+    --key-active: #f5b301;
+    --scope: #0a7d55;
+    --warn-bg: #fff4d6;
+    --warn-ink: #5c4300;
+    --focus: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141417;
+      --panel: #1e1e23;
+      --ink: #ececf1;
+      --muted: #a8a8b3;
+      --line: #34343c;
+      --accent: #5b9dff;
+      --accent-ink: #0b0b0d;
+      --key-white: #e9e9ee;
+      --key-black: #0b0b0d;
+      --key-active: #f5b301;
+      --scope: #3ddc97;
+      --warn-bg: #3a3014;
+      --warn-ink: #ffe3a1;
+      --focus: #8ab8ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); margin-bottom: 16px; }
+  .warn {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+  .field label { font-size: .85rem; color: var(--muted); }
+  input, select, button { font: inherit; color: inherit; }
+  input[type="number"], select {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px 8px; min-height: 40px;
+  }
+  input[type="range"] { width: 100%; min-height: 40px; accent-color: var(--accent); }
+  button {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 8px 14px; min-height: 44px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .readout { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 600; }
+  .status { color: var(--muted); font-size: .9rem; }
+
+  /* Keyboard */
+  .keyboard { position: relative; height: 140px; margin-top: 8px; user-select: none; touch-action: manipulation; }
+  .key {
+    position: absolute; top: 0; border: 1px solid var(--line); border-radius: 0 0 6px 6px;
+    padding: 0; min-height: 0; display: flex; align-items: flex-end; justify-content: center;
+    font-size: .7rem; color: #555;
+  }
+  .key.white { height: 100%; background: var(--key-white); z-index: 1; }
+  .key.black { height: 62%; background: var(--key-black); z-index: 2; border-color: var(--key-black); color: #bbb; }
+  .key.active { background: var(--key-active); color: #222; }
+  .key span { pointer-events: none; padding-bottom: 4px; }
+
+  canvas { width: 100%; height: 160px; display: block; background: var(--bg); border-radius: 8px; border: 1px solid var(--line); }
+  .scopes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .scopes { grid-template-columns: 1fr; } }
+  .caption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+  .table-wrap { overflow-x: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tone generator: web version</h1>
+  <p class="lede">The same instrument as <code>solution.maxpat</code>, built with the Web Audio API. Compare it with your Max patch and with the web app you vibe-code.</p>
+
+  <p class="warn"><strong>Ear safety:</strong> turn your speakers or headphones down before you press Start Audio. The volume starts at −20 dB. Raise it slowly.</p>
+
+  <section class="panel" aria-labelledby="h-audio">
+    <h2 id="h-audio">1. Turn audio on</h2>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button" aria-pressed="false">Start Audio</button>
+      <p class="status" id="audioStatus" role="status">Audio is off.</p>
+    </div>
+    <p class="caption">Browsers stay silent until the page is clicked. This is like turning on audio (DSP) with the <code>ezdac~</code> speaker button in Max.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-pitch">
+    <h2 id="h-pitch">2. Pitch</h2>
+    <div class="row">
+      <div class="field">
+        <label for="midi">MIDI note (0–127)</label>
+        <input id="midi" type="number" min="0" max="127" step="1" value="60">
+      </div>
+      <div class="field">
+        <span class="field-label" style="font-size:.85rem;color:var(--muted)">Frequency</span>
+        <span class="readout" id="hz" aria-live="polite">261.63 Hz</span>
+      </div>
+      <div class="field">
+        <label for="a4">Reference pitch A4 (Hz, 415–466)</label>
+        <input id="a4" type="number" min="415" max="466" step="0.1" value="440">
+      </div>
+      <div class="field">
+        <label for="tuning">Tuning</label>
+        <select id="tuning">
+          <option value="et" selected>Equal temperament</option>
+          <option value="ji">Just intonation (key of C)</option>
+        </select>
+      </div>
+    </div>
+    <div class="keyboard" id="keyboard" role="group" aria-label="On-screen keyboard, two octaves from C3"></div>
+    <p class="caption">Click a key, or use the computer keys A W S E D F T G Y H U J K for C4 up to C5. The tone keeps playing, like the Max patch; choose "off" to silence it.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-sound">
+    <h2 id="h-sound">3. Waveform and volume</h2>
+    <div class="row">
+      <div class="field">
+        <label for="wave">Waveform</label>
+        <select id="wave">
+          <option value="0">0: off (silence)</option>
+          <option value="1" selected>1: sine</option>
+          <option value="2">2: sawtooth</option>
+          <option value="3">3: square</option>
+          <option value="4">4: triangle</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1;min-width:220px">
+        <label for="db">Volume: <output id="dbOut" for="db">−20 dB</output> (−70 to 0)</label>
+        <input id="db" type="range" min="-70" max="0" step="1" value="-20">
+      </div>
+      <div class="field">
+        <label for="ramp">Ramp time (ms, 5–200)</label>
+        <input id="ramp" type="number" min="5" max="200" step="1" value="20">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-scope">
+    <h2 id="h-scope">4. See the sound</h2>
+    <div class="scopes">
+      <div>
+        <canvas id="scope" width="600" height="200" role="img" aria-label="Oscilloscope: the shape of the wave"></canvas>
+        <p class="caption">Wave shape (like <code>scope~</code>)</p>
+      </div>
+      <div>
+        <canvas id="spectrum" width="600" height="200" role="img" aria-label="Spectrum: which frequencies are in the sound"></canvas>
+        <p class="caption">Frequencies in the sound (like <code>spectroscope~</code>)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-map">
+    <h2 id="h-map">Max object → web code</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Max</th><th>This page</th></tr></thead>
+      <tbody>
+        <tr><td><code>kslider</code>, <code>number</code></td><td>On-screen keyboard buttons, MIDI number field</td></tr>
+        <tr><td><code>mtof @base 440</code></td><td><code>midiToHz(note, a4)</code>: a4 × 2<sup>(note − 69) / 12</sup></td></tr>
+        <tr><td><code>flonum</code> (Hz)</td><td>The frequency readout</td></tr>
+        <tr><td><code>cycle~ saw~ rect~ tri~</code></td><td>One <code>OscillatorNode</code>; its <code>type</code> is sine, sawtooth, square or triangle</td></tr>
+        <tr><td><code>selector~ 4</code> + <code>umenu</code></td><td>The Waveform menu; 0 = off ramps a gate to silence</td></tr>
+        <tr><td><code>dbtoa</code></td><td><code>dbToGain(db)</code>: 10<sup>db / 20</sup></td></tr>
+        <tr><td><code>pack f 20</code> → <code>line~</code></td><td><code>gain.setTargetAtTime(target, now, ramp / 3)</code></td></tr>
+        <tr><td><code>*~</code></td><td>A <code>GainNode</code> (the volume)</td></tr>
+        <tr><td><code>ezdac~</code></td><td>Start Audio button + <code>AudioContext</code></td></tr>
+        <tr><td><code>scope~</code>, <code>spectroscope~</code></td><td>An <code>AnalyserNode</code> drawn on two canvases</td></tr>
+        <tr><td><code>loadbang</code> + messages</td><td>The default values written in the HTML</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <p class="caption"><a href="../handout.html">Assignment 1 handout</a> · <a href="../../../tutor/index.html#module=01-tone-generator">Tutor</a> · <a href="../../../index.html">All materials</a></p>
+</main>
+
+<script>
+// ---------------------------------------------------------------
+// Tone generator, Web Audio version.
+// Each part is labelled with the Max object it stands in for.
+// ---------------------------------------------------------------
+
+const WAVES = [null, "sine", "sawtooth", "square", "triangle"]; // index 0 = off, like selector~
+const JUST_RATIOS = [1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8]; // 5-limit, from C
+
+const state = { note: 60, a4: 440, wave: 1, db: -20, rampMs: 20, tuning: "et" };
+let ctx = null, osc = null, gate = null, volume = null, analyser = null;
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+// mtof @base a4
+function midiToHz(note, a4) {
+  const et = a4 * Math.pow(2, (note - 69) / 12);
+  if (state.tuning !== "ji") return et;
+  // Just intonation: tune each note as a ratio above the C at or below it.
+  const pc = ((note % 12) + 12) % 12;
+  const c = a4 * Math.pow(2, (note - pc - 69) / 12);
+  return c * JUST_RATIOS[pc];
+}
+
+// dbtoa
+function dbToGain(db) { return Math.pow(10, db / 20); }
+
+// pack f 20 -> line~ : glide a parameter to a target over rampMs.
+// setTargetAtTime gets about 95% of the way in 3 time constants, so use ramp / 3.
+function glide(param, target, rampMs) {
+  const now = ctx.currentTime;
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(param.value, now);
+  param.setTargetAtTime(target, now, Math.max(0.001, rampMs / 1000 / 3));
+}
+
+function updatePitch() {
+  const hz = midiToHz(state.note, state.a4);
+  $("hz").textContent = hz.toFixed(2) + " Hz";
+  if (osc) osc.frequency.setValueAtTime(hz, ctx.currentTime); // new pitch at once, like cycle~
+  document.querySelectorAll(".key").forEach((k) => {
+    const on = Number(k.dataset.note) === state.note;
+    k.classList.toggle("active", on);
+    k.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function updateWave() {
+  if (!osc) return;
+  if (state.wave > 0) osc.type = WAVES[state.wave];
+  glide(gate.gain, state.wave > 0 ? 1 : 0, state.rampMs); // selector~ 0 = silence
+}
+
+function updateVolume() {
+  $("dbOut").textContent = (state.db < 0 ? "−" : "") + Math.abs(state.db) + " dB";
+  if (volume) glide(volume.gain, dbToGain(state.db), state.rampMs);
+}
+
+// ezdac~ : start and stop audio
+async function toggleAudio() {
+  const btn = $("startBtn");
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    osc = ctx.createOscillator();
+    gate = ctx.createGain();
+    volume = ctx.createGain();
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    gate.gain.value = 0;
+    volume.gain.value = 0;          // like line~ starting at 0
+    osc.connect(gate).connect(volume).connect(analyser).connect(ctx.destination);
+    osc.start();
+    updatePitch();
+    updateWave();
+    updateVolume();
+    draw();
+  } else if (ctx.state === "running") {
+    glide(volume.gain, 0, state.rampMs);
+    await new Promise((r) => setTimeout(r, state.rampMs + 30));
+    await ctx.suspend();
+  } else {
+    await ctx.resume();
+    updateVolume();
+  }
+  const on = ctx.state === "running";
+  btn.textContent = on ? "Stop Audio" : "Start Audio";
+  btn.setAttribute("aria-pressed", String(on));
+  $("audioStatus").textContent = on ? "Audio is on." : "Audio is off.";
+}
+
+// scope~ and spectroscope~
+function draw() {
+  const scope = $("scope"), spec = $("spectrum");
+  const sc = scope.getContext("2d"), sp = spec.getContext("2d");
+  const time = new Float32Array(analyser.fftSize);
+  const freq = new Uint8Array(analyser.frequencyBinCount);
+  const css = getComputedStyle(document.documentElement);
+  function frame() {
+    const color = css.getPropertyValue("--scope").trim() || "#0a7d55";
+    analyser.getFloatTimeDomainData(time);
+    analyser.getByteFrequencyData(freq);
+    const w = scope.width, h = scope.height;
+    sc.clearRect(0, 0, w, h);
+    sc.strokeStyle = color; sc.lineWidth = 2; sc.beginPath();
+    // Start at a rising zero crossing so the wave stands still.
+    let start = 0;
+    for (let i = 1; i < time.length / 2; i++) { if (time[i - 1] < 0 && time[i] >= 0) { start = i; break; } }
+    const n = 600;
+    for (let i = 0; i < n; i++) {
+      const v = time[start + i] || 0;
+      const x = (i / (n - 1)) * w, y = h / 2 - v * (h / 2) * 0.9 / Math.max(0.05, dbToGain(state.db));
+      i ? sc.lineTo(x, y) : sc.moveTo(x, y);
+    }
+    sc.stroke();
+    const sw = spec.width, shh = spec.height;
+    sp.clearRect(0, 0, sw, shh);
+    sp.fillStyle = color;
+    const bins = 256; // 0 to about 5.5 kHz at 44.1 kHz
+    for (let i = 0; i < bins; i++) {
+      const v = freq[i] / 255;
+      sp.fillRect((i / bins) * sw, shh - v * shh, sw / bins, v * shh);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// kslider : build a two-octave keyboard from C3 (48) to C5 (72)
+function buildKeyboard() {
+  const kb = $("keyboard");
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const black = [1, 3, 6, 8, 10];
+  const first = 48, last = 72;
+  const whites = [];
+  for (let n = first; n <= last; n++) if (!black.includes(n % 12)) whites.push(n);
+  const ww = 100 / whites.length;
+  let wi = 0;
+  for (let n = first; n <= last; n++) {
+    const isBlack = black.includes(n % 12);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "key " + (isBlack ? "black" : "white");
+    b.dataset.note = n;
+    const label = names[n % 12] + (Math.floor(n / 12) - 1);
+    b.setAttribute("aria-label", label + ", MIDI " + n);
+    b.setAttribute("aria-pressed", "false");
+    if (isBlack) {
+      b.style.left = (wi * ww - ww * 0.3) + "%";
+      b.style.width = (ww * 0.6) + "%";
+    } else {
+      b.style.left = (wi * ww) + "%";
+      b.style.width = ww + "%";
+      if (n % 12 === 0) b.innerHTML = "<span>" + label + "</span>";
+      wi++;
+    }
+    b.addEventListener("click", () => setNote(n));
+    kb.appendChild(b);
+  }
+}
+
+function setNote(n) {
+  state.note = clamp(Math.round(n), 0, 127);
+  $("midi").value = state.note;
+  updatePitch();
+}
+
+// Controls
+$("startBtn").addEventListener("click", toggleAudio);
+$("midi").addEventListener("change", (e) => setNote(Number(e.target.value) || 0));
+$("a4").addEventListener("change", (e) => {
+  state.a4 = clamp(Number(e.target.value) || 440, 415, 466);
+  e.target.value = state.a4;
+  updatePitch();
+});
+$("tuning").addEventListener("change", (e) => { state.tuning = e.target.value; updatePitch(); });
+$("wave").addEventListener("change", (e) => { state.wave = Number(e.target.value); updateWave(); });
+$("db").addEventListener("input", (e) => { state.db = Number(e.target.value); updateVolume(); });
+$("ramp").addEventListener("change", (e) => {
+  state.rampMs = clamp(Number(e.target.value) || 20, 5, 200);
+  e.target.value = state.rampMs;
+});
+
+// Computer keyboard: A W S E D F T G Y H U J K = C4 to C5
+const KEYMAP = "awsedftgyhujk";
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const i = KEYMAP.indexOf(e.key.toLowerCase());
+  if (i >= 0) setNote(60 + i);
+});
+
+buildKeyboard();
+updatePitch();
+updateVolume();
+</script>
+</body>
+</html>
