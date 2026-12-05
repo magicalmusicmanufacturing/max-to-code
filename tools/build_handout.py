@@ -106,8 +106,15 @@ def convert(md):
                     text = "&#9744; " + inline(task.group(2))
                 else:
                     text = inline(text)
-                items.append("<li>%s</li>" % text)
                 i += 1
+                # One level of nested bullets: lines indented by 2+ spaces, starting with "- ".
+                sub = []
+                while i < len(lines) and re.match(r"^\s{2,}[-*]\s+", lines[i]):
+                    sub.append("<li>%s</li>" % inline(re.sub(r"^\s{2,}[-*]\s+", "", lines[i])))
+                    i += 1
+                if sub:
+                    text += "<ul>%s</ul>" % "".join(sub)
+                items.append("<li>%s</li>" % text)
             tag = "ol" if ordered else "ul"
             attr = ' start="%d"' % start if ordered and start != 1 else ""
             out.append("<%s%s>%s</%s>" % (tag, attr, "".join(items), tag))

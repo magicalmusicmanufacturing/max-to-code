@@ -14,19 +14,19 @@
           "fix": ["Open the Options menu.", "Choose Audio Status.", "In Output Device, choose your speakers or headphones.", "Close the window and try again."]
         },
         {
-          "cause": "The waveform menu is on \"off\" (item 0).",
-          "fix": ["Choose sine in the waveform menu."]
+          "cause": "The Waveform menu is on \"off\" (item 0).",
+          "fix": ["Choose sine in the Waveform menu."]
         },
         {
           "cause": "The volume is very low or the volume chain is not connected.",
-          "fix": ["Check the dB box shows −20.", "Run the patch check in My patch to find missing patch cords."]
+          "fix": ["Check the Volume (dB) box shows −20.", "Run the patch check in My patch to find missing patch cords."]
         }
       ]
     },
     {
       "id": "menu-silent-first",
       "modules": ["01-tone-generator"],
-      "symptom": "The first item in the waveform menu is silent",
+      "symptom": "The first item in the Waveform menu is silent",
       "causes": [
         {
           "cause": "This is expected. Menu items start at 0, and selector~ treats 0 as \"all inputs closed\".",
@@ -40,7 +40,7 @@
       "symptom": "The Hz shows whole numbers, or the pitch sounds slightly wrong",
       "causes": [
         {
-          "cause": "A number box (whole numbers) is used after mtof. It cuts off the decimals, so 261.63 becomes 261.",
+          "cause": "The Hz box is a number box (whole numbers). It cuts off the decimals, so 261.63 becomes 261.",
           "fix": ["Unlock the patch.", "Select the number box under mtof and delete it.", "Press F to make a flonum (decimal number box).", "Connect mtof to the flonum, and the flonum to the four oscillators."]
         }
       ]
@@ -82,7 +82,7 @@
         },
         {
           "cause": "The ramp time goes into the left inlet of pack f 20.",
-          "fix": ["Connect dbtoa to the left inlet of pack f 20.", "Connect the ramp-time box to the right inlet."]
+          "fix": ["Connect dbtoa to the left inlet of pack f 20.", "Connect the Ramp time box to the right inlet of pack f 20."]
         }
       ]
     },

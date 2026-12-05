@@ -169,7 +169,7 @@
       "id": "pack",
       "name": "pack",
       "kind": "control",
-      "what": "Joins several values into one list.",
+      "what": "Joins several numbers into one message (a list). In this patch, pack f 20 joins the new volume and the ramp time, so line~ gets both at once.",
       "inlets": [
         { "where": "Left", "hot": true, "takes": "The first value. Makes pack send the whole list." },
         { "where": "Right", "hot": false, "takes": "The second value. Stored until the left inlet gets something." }
@@ -177,8 +177,8 @@
       "outlets": [
         { "where": "Left", "gives": "The list." }
       ],
-      "units": "Arguments set the type and starting value of each item. pack f 20 = a decimal, then 20.",
-      "example": "0.1 in the left inlet of pack f 20 → sends 0.1 20."
+      "units": "The words after pack set each item. In pack f 20, f means the first item is a decimal number (a float), and 20 is the starting value of the second item: the ramp time in ms.",
+      "example": "0.1 in the left inlet of pack f 20 → sends 0.1 20, which line~ reads as \"go to 0.1, and take 20 ms to get there\"."
     },
     {
       "id": "line~",
@@ -279,7 +279,7 @@
         { "where": "Left", "gives": "The contents." }
       ],
       "units": "None.",
-      "example": "A message box with -20 sends −20 to the dB box."
+      "example": "A message box with -20 sends −20 to the Volume (dB) box."
     },
     {
       "id": "t",
