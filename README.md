@@ -67,17 +67,21 @@ One static web app with a module per assignment. Module content lives in JSON, s
 
 ## Screenshots from Max
 
-These need Max open, so they come later:
+The finished patch, locked and playing middle C as a sine wave at −20 dB:
 
-- [ ] `docs/screenshots/max-solution.png`: `solution.maxpat`, locked, playing a sine wave.
-- [ ] `docs/screenshots/max-starter.png`: `starter.maxpat`, unlocked.
-- [ ] Per-step screenshots for the handout (marked "Screenshot to come") and the tutor's Solution panels.
+![solution.maxpat in Max 9, playing a sine wave](assignments/01-tone-generator/images/step8-finished-playing.jpg)
+
+The starter patch students open: every object placed and commented, no patch cords, two objects to add.
+
+![starter.maxpat in Max 9, unlocked](assignments/01-tone-generator/images/step1-starter-unlocked.jpg)
+
+The handout and the tutor's Solution panels use section crops of the same patch.
 
 ## Repository layout
 
 ```text
 index.html                         landing page
-assignments/01-tone-generator/     handout, spec sheet, patches, diagram, reference-app/
+assignments/01-tone-generator/     handout, spec sheet, patches, diagram, images/, reference-app/
 tutor/                             index.html, app.js, style.css
   modules/                         one JSON file per module, plus index.json
   shared/                          object cards and troubleshooting (shared across modules)

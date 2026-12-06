@@ -10,6 +10,7 @@ Handles the small Markdown subset the handouts use: headings, paragraphs,
 ordered and unordered lists, tables, block quotes, fenced code, images,
 links, **bold** and `code`. Two extras:
   - a line "[Screenshot: description]" becomes a screenshot placeholder box;
+  - a paragraph "![alt](src) Caption text" becomes a screenshot with a caption;
   - a paragraph starting "**Check:**" is styled as a check box.
 Standard library only (Python 3.8+).
 """
@@ -128,6 +129,10 @@ def convert(md):
             out.append('<p class="check">%s</p>' % inline(text))
         elif re.match(r"^!\[[^\]]*\]\([^)]+\)$", text):
             out.append('<figure class="diagram">%s</figure>' % inline(text))
+        elif re.match(r"^!\[[^\]]*\]\([^)]+\)\s+\S", text):
+            m = re.match(r"^(!\[[^\]]*\]\([^)]+\))\s+(.*)$", text)
+            out.append('<figure class="shot">%s<figcaption>%s</figcaption></figure>'
+                       % (inline(m.group(1)), inline(m.group(2))))
         else:
             out.append("<p>%s</p>" % inline(text))
     return title, toc, "\n".join(out)
@@ -175,6 +180,8 @@ TEMPLATE = """<!DOCTYPE html>
   .check {{ background: var(--check-bg); color: var(--check-ink); padding: 8px 12px; border-radius: 6px; }}
   figure {{ margin: 16px 0; }}
   figure.diagram img {{ max-width: 100%; height: auto; display: block; }}
+  figure.shot img {{ max-width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }}
+  figure.shot figcaption {{ color: var(--muted); font-size: 0.95em; margin-top: 6px; }}
   .shot-placeholder {{ border: 2px dashed var(--line); border-radius: 8px; padding: 20px; text-align: center; color: var(--muted); background: var(--panel); }}
   .shot-placeholder span {{ display: block; font-weight: 600; margin-bottom: 4px; }}
   .toc {{ background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; }}
@@ -185,7 +192,7 @@ TEMPLATE = """<!DOCTYPE html>
     body {{ background: #fff; color: #000; font-size: 12pt; }}
     nav.top, .toc, .files {{ display: none; }}
     h2 {{ break-before: auto; }}
-    .shot-placeholder {{ break-inside: avoid; }}
+    .shot-placeholder, figure.shot {{ break-inside: avoid; }}
   }}
 </style>
 </head>

@@ -101,7 +101,7 @@ Do one step at a time. Each step ends with a check. If the check fails, use the 
 4. Read the comments in the patch. Comments are the plain text without a box around it.
 5. Press Cmd-E (Mac) or Ctrl-E (Windows) to unlock the patch. The objects now show their inlets and outlets.
 
-[Screenshot: the starter patch, unlocked, with no patch cords]
+![The starter patch in Max, unlocked: five shaded sections, every object placed, no patch cords](images/step1-starter-unlocked.jpg) The starter patch, unlocked. Nothing is connected yet.
 
 **Check:** You can see five numbered sections, from "1. PITCH" to "5. OUTPUT", on shaded backgrounds. Two places say "TO DO".
 
@@ -118,7 +118,7 @@ Do one step at a time. Each step ends with a check. If the check fails, use the 
 7. Lock the patch (Cmd-E or Ctrl-E).
 8. Click a key on the keyboard.
 
-[Screenshot: the pitch section with four patch cords]
+![Section 1, PITCH, in the finished patch, with patch cords from the keyboard and the 60 box down to the Hz box](images/step2-pitch-section.jpg) Section 1 in the finished patch. After step 2 you have the cords from the keyboard and the `60` box down through `mtof` to the Hz box. The cords on the left, from the A4 box, come in step 3.
 
 **Check:** The MIDI note box shows the note number. The Hz box shows the frequency. Middle C (60) shows 261.63.
 
@@ -181,7 +181,7 @@ An oscillator is an object that makes a repeating wave. Each of these makes a di
 
 Tip: hover over an inlet to see what it does.
 
-[Screenshot: selector~ with five patch cords coming in]
+![Sections 2 and 3 in the finished patch: four oscillators and the Waveform menu connected to selector~ 4 1](images/step5-selector.jpg) Five patch cords go into `selector~ 4 1`: the Waveform menu on the far left, then `cycle~`, `saw~`, `rect~` and `tri~`. The four striped cords carry sound.
 
 **Check:** The Waveform menu shows "sine". Its first item, "off", is item number 0.
 
@@ -209,6 +209,8 @@ Volume is set in decibels (dB). Three objects turn a dB number into a smooth vol
 14. Connect the Ramp time box to the **right** inlet of `pack f 20`.
 15. Connect `pack f 20` to the left inlet of `line~`.
 
+![Section 4, VOLUME, in the finished patch: loadbang boxes, the Volume and Ramp time boxes, dbtoa, pack f 20 and line~ connected](images/step6-volume-section.jpg) Section 4 in the finished patch. The cord from `line~` runs down to section 5.
+
 **Check:** Hover over the outlet of `line~`. It says it sends a signal.
 
 ### Step 7: Connect the output
@@ -224,7 +226,7 @@ All the objects for this step are in section 5, "5. OUTPUT", on the shaded backg
 5. Connect the outlet of `*~ 0.` to the left inlet of `scope~`.
 6. Connect the outlet of `*~ 0.` to the left inlet of `spectroscope~`.
 
-[Screenshot: the output section with all patch cords]
+![Section 5, OUTPUT, in the finished patch: *~ connected to both ezdac~ inlets, scope~ and spectroscope~](images/step7-output-section.jpg) Section 5 in the finished patch. Two cords come in from above (from `selector~` and `line~`). Four go out of `*~ 0.`.
 
 **Check:** Two patch cords go **into** `*~ 0.`: one from `selector~` (left inlet) and one from `line~` (right inlet). Four patch cords come **out** of `*~ 0.`: two to `ezdac~`, one to `scope~` and one to `spectroscope~`. All six look striped, because they carry sound.
 
@@ -248,7 +250,7 @@ All the objects for this step are in section 5, "5. OUTPUT", on the shaded backg
 16. Take a screenshot of your locked patch while it plays. On a Mac, press Cmd-Shift-4, then press Space and click the Max window. On Windows, press Windows-Shift-S.
 17. If your copy of Max can save, choose **File → Save As** and save the patch too.
 
-[Screenshot: the finished patch, locked, playing a sine wave]
+![The finished patch, locked, with audio on: scope~ shows a sine wave and spectroscope~ shows one peak](images/step8-finished-playing.jpg) The finished patch, locked, playing middle C as a sine wave at −20 dB. The speaker button is blue, `scope~` shows the wave, and `spectroscope~` shows a single peak.
 
 **Check:** The tutor's patch check shows no red items.
 

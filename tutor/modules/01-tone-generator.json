@@ -41,6 +41,8 @@
       "nudge": "If no inlets or outlets show on the objects, the patch is still locked. Press Cmd-E or Ctrl-E once.",
       "solution": {
         "text": "Nothing to connect yet. The patch has the sections Pitch, Oscillators, Waveform, Volume and Output. The two TO DO comments mark where selector~ and line~ go.",
+        "image": "../assignments/01-tone-generator/images/step1-starter-unlocked.jpg",
+        "imageAlt": "The starter patch, unlocked, with no patch cords",
         "connections": []
       }
     },
@@ -61,6 +63,8 @@
       "nudge": "kslider's LEFT outlet sends the note number. The chain is kslider → MIDI note box → mtof → Hz box.",
       "solution": {
         "text": "Four patch cords make the pitch chain, and two more set the starting note.",
+        "image": "../assignments/01-tone-generator/images/step2-pitch-section.jpg",
+        "imageAlt": "Section 1, PITCH, in the finished patch",
         "connections": [
           "kslider left outlet → MIDI note box (number) inlet",
           "MIDI note box left outlet → mtof @base 440 inlet",
@@ -88,6 +92,8 @@
       "nudge": "t b f fires right to left: the right outlet (the new A4 value) must reach mtof first. The left outlet (a bang) then makes the note box send its note again.",
       "solution": {
         "text": "Six patch cords. The order matters: t b f sends the A4 value first and the bang second.",
+        "image": "../assignments/01-tone-generator/images/step2-pitch-section.jpg",
+        "imageAlt": "Section 1, PITCH, in the finished patch, including the A4 cords on the left",
         "connections": [
           "loadbang → message 440",
           "message 440 → flonum (A4)",
@@ -113,6 +119,8 @@
       "nudge": "The left inlet of each oscillator is the frequency. The other inlets change the wave's shape or phase, so leave them empty.",
       "solution": {
         "text": "Four patch cords from the Hz box, one to the left inlet of each oscillator.",
+        "image": "../assignments/01-tone-generator/images/step5-selector.jpg",
+        "imageAlt": "The four oscillators in the finished patch, each fed from the Hz box above",
         "connections": [
           "Hz box → cycle~ left inlet",
           "Hz box → saw~ left inlet",
@@ -139,6 +147,8 @@
       "nudge": "The left inlet of selector~ is the chooser, not a sound input. The four sound inputs are the other four inlets, in order: sine, saw, square, triangle.",
       "solution": {
         "text": "Seven patch cords. The left inlet chooses; the other four carry sound.",
+        "image": "../assignments/01-tone-generator/images/step5-selector.jpg",
+        "imageAlt": "Five patch cords going into selector~ 4 1",
         "connections": [
           "cycle~ → selector~ inlet 2 (input 1)",
           "saw~ → selector~ inlet 3 (input 2)",
@@ -167,6 +177,8 @@
       "nudge": "The volume must go into pack's LEFT (hot) inlet so a new volume sends the pair. The ramp time goes into the RIGHT (cold) inlet and waits.",
       "solution": {
         "text": "Eight patch cords: two loadbang chains, then dB → amplitude → pair → ramp.",
+        "image": "../assignments/01-tone-generator/images/step6-volume-section.jpg",
+        "imageAlt": "Section 4, VOLUME, in the finished patch",
         "connections": [
           "loadbang → message -20 → Volume (dB) box",
           "Volume (dB) box → dbtoa",
@@ -194,6 +206,8 @@
       "nudge": "If line~ goes into the left inlet, the volume does nothing. The volume always goes into the RIGHT inlet of *~.",
       "solution": {
         "text": "Six patch cords. *~ is the meeting point of the sound and the volume.",
+        "image": "../assignments/01-tone-generator/images/step7-output-section.jpg",
+        "imageAlt": "Section 5, OUTPUT, in the finished patch",
         "connections": [
           "selector~ → *~ left inlet",
           "line~ left outlet → *~ right inlet",
@@ -224,6 +238,8 @@
       "nudge": "Use Something's wrong in this tutor: pick the symptom you see or hear.",
       "solution": {
         "text": "Compare your patch with solution.maxpat. Open it in Max next to yours and look for patch cords that differ.",
+        "image": "../assignments/01-tone-generator/images/step8-finished-playing.jpg",
+        "imageAlt": "The finished patch, locked, playing a sine wave",
         "connections": []
       }
     }

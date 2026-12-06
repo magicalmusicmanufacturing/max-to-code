@@ -314,7 +314,7 @@
           t.nudge ? h("div", { class: "tier" }, h("strong", null, "Nudge"), rich(s.nudge)) : null,
           t.solution ? h("div", { class: "tier" }, h("strong", null, "Solution"), h("p", null, rich(s.solution.text)),
             s.solution.connections.length ? h("ul", null, s.solution.connections.map(function (c) { return h("li", null, rich(c)); })) : null,
-            s.solution.image ? h("img", { src: s.solution.image, alt: "Screenshot of the solution for step " + (i + 1), style: "max-width:100%" })
+            s.solution.image ? h("img", { src: s.solution.image, alt: s.solution.imageAlt || ("Screenshot of the solution for step " + (i + 1)), style: "max-width:100%" })
               : h("div", { class: "shot-placeholder" }, "Screenshot of this step to come.")) : null
         );
         bHint.disabled = !!t.hint;
